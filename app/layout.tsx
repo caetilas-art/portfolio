@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Cael · @satigrafia",
     description:
       "Fotografia, audiovisual e direção criativa em Ribeirão Preto – SP.",
-    images: ["/portfolio/cael-camera.jpg"],
+    images: ["/portfolio/01.JPG"],
     locale: "pt_BR",
     type: "website",
   },

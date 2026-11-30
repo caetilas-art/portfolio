@@ -3,20 +3,28 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus } from "lucide-react";
-import { CATEGORIES, PROJECTS, type CategoryId, type Project } from "@/lib/projects";
+import { FolderOpen } from "lucide-react";
+import {
+  CATEGORIES,
+  COLLECTIONS,
+  collectionCounts,
+  type CategoryId,
+  type Collection,
+} from "@/lib/projects";
+import CollectionDrawer from "./CollectionDrawer";
 import Lightbox from "./Lightbox";
-import WebCover from "./WebCover";
 import { SectionLabel } from "./ui";
 import { FILTER_EVENT } from "@/lib/events";
 
 type Filter = "todos" | CategoryId;
 
-const labelOf = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
+/** Item aberto no Lightbox: projeto (subpasta) + mídia dentro dele. */
+export type Selection = { projectIndex: number; mediaIndex: number };
 
 export default function Portfolio() {
   const [filter, setFilter] = useState<Filter>("todos");
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openCollection, setOpenCollection] = useState<Collection | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
 
   // Pílulas do Hero mandam filtrar uma categoria
   useEffect(() => {
@@ -24,7 +32,8 @@ export default function Portfolio() {
       const id = (e as CustomEvent<CategoryId>).detail;
       if (CATEGORIES.some((c) => c.id === id)) {
         setFilter(id);
-        setOpenIndex(null);
+        setOpenCollection(null);
+        setSelection(null);
       }
     };
     window.addEventListener(FILTER_EVENT, onFilter);
@@ -32,12 +41,12 @@ export default function Portfolio() {
   }, []);
 
   const list = useMemo(
-    () => (filter === "todos" ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter))),
+    () => (filter === "todos" ? COLLECTIONS : COLLECTIONS.filter((c) => c.categories.includes(filter))),
     [filter],
   );
 
   const count = (id: Filter) =>
-    id === "todos" ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(id)).length;
+    id === "todos" ? COLLECTIONS.length : COLLECTIONS.filter((c) => c.categories.includes(id)).length;
 
   return (
     <section id="trabalhos" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
@@ -49,8 +58,8 @@ export default function Portfolio() {
           </h2>
         </div>
         <p className="max-w-md text-muted">
-          Projetos reais, separados por tipo. Clique em um card para ver fotos, ficha técnica e
-          links do material publicado.
+          Cada card é uma área de trabalho. Abra para ver os projetos separados por pasta e clique em
+          qualquer foto ou vídeo para ver a ficha completa.
         </p>
       </div>
 
@@ -90,71 +99,94 @@ export default function Portfolio() {
         })}
       </div>
 
-      {/* Grade */}
-      <motion.ul layout className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+      {/* Nível 1 — coleções */}
+      <motion.ul layout className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((p, i) => (
+          {list.map((c) => (
             <motion.li
-              key={p.id}
+              key={c.id}
               layout
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <ProjectCard project={p} onOpen={() => setOpenIndex(i)} />
+              <CollectionCard
+                collection={c}
+                index={COLLECTIONS.indexOf(c) + 1}
+                onOpen={() => {
+                  setSelection(null);
+                  setOpenCollection(c);
+                }}
+              />
             </motion.li>
           ))}
         </AnimatePresence>
       </motion.ul>
 
+      {/* Nível 2 — subpastas */}
+      <CollectionDrawer
+        collection={openCollection}
+        lightboxOpen={selection !== null}
+        onClose={() => setOpenCollection(null)}
+        onOpenMedia={(projectIndex, mediaIndex) => setSelection({ projectIndex, mediaIndex })}
+      />
+
+      {/* Nível 3 — item individual */}
       <Lightbox
-        projects={list}
-        index={openIndex}
-        onClose={() => setOpenIndex(null)}
-        onChange={setOpenIndex}
-        labelOf={labelOf}
+        collection={openCollection}
+        selection={selection}
+        onClose={() => setSelection(null)}
+        onChange={setSelection}
       />
     </section>
   );
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const cover = project.images[0];
+function CollectionCard({
+  collection,
+  index,
+  onOpen,
+}: {
+  collection: Collection;
+  index: number;
+  onOpen: () => void;
+}) {
+  const { photos, videos } = collectionCounts(collection);
   return (
     <button
       type="button"
       onClick={onOpen}
       className="group relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-card text-left outline-none ring-amber focus-visible:ring-2"
-      aria-label={`Abrir projeto: ${project.title}`}
+      aria-label={`Abrir coleção: ${collection.title}`}
     >
-      {cover ? (
-        <Image
-          src={cover}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 33vw, 50vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-        />
-      ) : (
-        <WebCover />
-      )}
+      <Image
+        src={collection.cover}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+      />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-90" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent opacity-95" />
 
-      <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-ink/70 text-paper opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-        <Plus className="size-4" />
+      <span className="absolute left-4 top-4 font-mono text-xs text-paper/80">
+        {String(index).padStart(2, "0")}
+      </span>
+      <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 text-xs text-paper backdrop-blur transition-colors group-hover:bg-amber group-hover:text-ink">
+        <FolderOpen className="size-3.5" />
+        {collection.projects.length} {collection.projects.length === 1 ? "pasta" : "pastas"}
       </span>
 
-      <div className="absolute inset-x-0 bottom-0 p-3 md:p-5">
-        <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber md:text-[11px]">
-          {labelOf(project.categories[0])}
-          {project.year ? ` · ${project.year}` : ""}
+      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-amber">{collection.area}</p>
+        <h3 className="font-display text-xl font-extrabold leading-tight md:text-2xl">{collection.title}</h3>
+        <p className="mt-2 line-clamp-2 text-sm text-muted">{collection.summary}</p>
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-paper/60">
+          {photos > 0 && `${photos} ${photos === 1 ? "foto" : "fotos"}`}
+          {photos > 0 && videos > 0 && " · "}
+          {videos > 0 && `${videos} ${videos === 1 ? "vídeo" : "vídeos"}`}
         </p>
-        <h3 className="font-display text-sm font-extrabold leading-tight md:text-xl">{project.title}</h3>
-        {project.client && (
-          <p className="mt-1 hidden truncate text-sm text-muted md:block">{project.client}</p>
-        )}
       </div>
     </button>
   );

@@ -1,378 +1,606 @@
-// Projetos reais retirados dos portfólios (Videomaker, Designer e Social Media).
-// As imagens em /public/portfolio são recortes dos PDFs — troque pelos arquivos
-// originais em alta quando puder (mesmo nome de arquivo = nada muda no código).
+// Portfólio organizado em 3 níveis:
+//   Coleção (card grande da grade) → Projetos (subpastas/abas) → Mídia (foto ou vídeo no Lightbox).
+//
+// Fotos ficam em /public/portfolio (originais) e /public/portfolio/gerais (originais que estavam
+// soltas na raiz do repositório). Vídeos tocam direto do Google Drive (pasta "Vídeos") ou do YouTube.
+//
+// Para adicionar uma foto: coloque o arquivo na pasta e inclua photo("nome-do-arquivo.ext")
+// no array `media` do projeto. Para um vídeo do Drive: drive("ID_DO_ARQUIVO", "Título").
+// O arquivo no Drive precisa estar compartilhado como "Qualquer pessoa com o link".
 
-export type CategoryId =
-  | "fotografia"
-  | "audiovisual"
-  | "cultura"
-  | "design"
-  | "web";
+export type CategoryId = "fotografia" | "audiovisual" | "design" | "cultura";
 
 export const CATEGORIES: { id: "todos" | CategoryId; label: string }[] = [
   { id: "todos", label: "Todos" },
-  { id: "fotografia", label: "Fotografia & Retratos" },
-  { id: "audiovisual", label: "Audiovisual & Clipes" },
-  { id: "cultura", label: "Cultura & Eventos" },
-  { id: "design", label: "Design & Identidade" },
-  { id: "web", label: "Web & Sistemas" },
+  { id: "fotografia", label: "Fotografia" },
+  { id: "audiovisual", label: "Audiovisual" },
+  { id: "design", label: "Design Gráfico" },
+  { id: "cultura", label: "Cultura & Educação" },
 ];
+
+export type MediaItem =
+  | { type: "image"; src: string }
+  | { type: "drive"; id: string; title: string }
+  | { type: "youtube"; id: string; title: string };
 
 export type ProjectLink = { label: string; url: string };
 
+/** Subpasta dentro de uma coleção. */
 export type Project = {
   id: string;
   title: string;
   client?: string;
   year?: string;
-  categories: CategoryId[];
   role: string;
   description: string;
-  /** Primeira imagem = capa do card. Vazio = card gráfico (usado em Web). */
-  images: string[];
+  media: MediaItem[];
   links?: ProjectLink[];
 };
 
-const img = (name: string) => `/portfolio/${name}.jpg`;
+/** Card principal da grade. */
+export type Collection = {
+  id: string;
+  title: string;
+  /** Área mostrada em destaque no Lightbox (ex.: "Fotografia", "Design Gráfico"). */
+  area: string;
+  categories: CategoryId[];
+  summary: string;
+  cover: string;
+  projects: Project[];
+};
 
-export const PROJECTS: Project[] = [
-  // ───────────── FOTOGRAFIA & RETRATOS ─────────────
+// ───────────── helpers ─────────────
+
+/** Caminho público de um arquivo em /public/portfolio (aceita espaço e acento). */
+const src = (file: string) => `/portfolio/${encodeURI(file)}`;
+const photo = (file: string): MediaItem => ({ type: "image", src: src(file) });
+/** Foto em /public/portfolio/gerais. */
+const geral = (file: string): MediaItem => photo(`gerais/${file}`);
+const drive = (id: string, title: string): MediaItem => ({ type: "drive", id, title });
+const youtube = (id: string, title: string): MediaItem => ({ type: "youtube", id, title });
+
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => String(from + i).padStart(2, "0"));
+
+export const driveEmbedUrl = (id: string) => `https://drive.google.com/file/d/${id}/preview`;
+export const driveThumbUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w640`;
+export const youtubeEmbedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+export const youtubeThumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+// ───────────── coleções ─────────────
+
+export const COLLECTIONS: Collection[] = [
+  // 1 ─ Ensaios artísticos, direção de arte
   {
-    id: "moda-nacional",
-    title: "Ensaio para a Agência Moda Nacional",
-    client: "Agência Moda Nacional",
+    id: "ensaios-artisticos",
+    title: "Ensaios artísticos, direção de arte",
+    area: "Fotografia",
     categories: ["fotografia"],
-    role: "Fotografia",
-    description:
-      "Ensaio fotográfico produzido para a Agência Moda Nacional. A fotografia como ferramenta de autoestima e empoderamento para meninas negras.",
-    images: [img("moda-nacional")],
-    links: [
+    summary: "Séries autorais e ensaios com direção de arte, luz e composição pensadas do zero.",
+    cover: src("AirBrush_20250902183314_Original.JPG"),
+    projects: [
       {
-        label: "Ver ensaio no Behance",
-        url: "https://www.behance.net/gallery/187261903/Ensaio-fotografico",
+        id: "olhos-da-minha-mae",
+        title: "“Os olhos da minha mãe”",
+        role: "Fotografia autoral",
+        description:
+          "Série autoral em preto e branco. Teste de composições, perspectivas e detalhes do cotidiano.",
+        media: [photo("olhos-mae.jpg"), photo("14.jpg")],
+      },
+      {
+        id: "moda-nacional",
+        title: "Ensaio para a Agência Moda Nacional",
+        client: "Agência Moda Nacional",
+        role: "Fotografia e direção de arte",
+        description:
+          "Ensaio fotográfico produzido para a Agência Moda Nacional. A fotografia como ferramenta de autoestima e empoderamento para meninas negras.",
+        media: [
+          ...range(13, 19).map((n) => photo(`moda nacional ${n}.JPG`)),
+          photo("moda nacional 01.JPG"),
+          photo("moda nacional 02.WEBP"),
+          photo("moda nacional 03.WEBP"),
+          photo("moda nacional 04.JPG"),
+          ...range(5, 7).map((n) => photo(`moda nacional ${n}.JPG`)),
+          photo("moda nacional 08.WEBP"),
+          ...range(9, 12).map((n) => photo(`moda nacional ${n}.JPG`)),
+        ],
+        links: [
+          {
+            label: "Ver ensaio no Behance",
+            url: "https://www.behance.net/gallery/187261903/Ensaio-fotografico",
+          },
+        ],
+      },
+      {
+        id: "retratos-autorais",
+        title: "Retratos autorais",
+        role: "Fotografia, luz e direção de arte",
+        description:
+          "Retratos com cor, figurino e luz trabalhados como linguagem: turbante, contraluz, preto e branco e muita textura.",
+        media: [
+          photo("AirBrush_20250902183314_Original.JPG"),
+          photo("AirBrush_20250902183128_Original.JPG"),
+          photo("AirBrush_20221218182819_Original.JPG"),
+          photo("IMG_4233~2_Original.JPG"),
+          photo("IMG_4250_Original.JPG"),
+          photo("83d4e6ad-7007-462f-9bd6-142eb6e30265.jpg"),
+        ],
       },
     ],
   },
+
+  // 2 ─ Produção Audiovisual
   {
-    id: "olhos-da-minha-mae",
-    title: "“Os olhos da minha mãe”",
-    categories: ["fotografia"],
-    role: "Fotografia autoral",
-    description:
-      "Série autoral em preto e branco. Teste de composições, perspectivas e detalhes do cotidiano.",
-    images: [img("olhos-mae")],
-  },
-  {
-    id: "alicerce-abstrato-foto",
-    title: "Fotografia de videoclipe — Alicerce Abstrato",
-    client: "Alicerce Abstrato",
-    year: "2023",
-    categories: ["fotografia", "cultura"],
-    role: "Fotografia e direção de arte",
-    description:
-      "Fotos de bastidor e still do videoclipe do grupo Alicerce Abstrato, feitas em janeiro de 2023. Luz baixa, contraste alto e foco nos rostos.",
-    images: [
-      img("alicerce-abstrato"),
-      img("creative-portfolio"),
-      img("direcao-arte"),
-    ],
-    links: [
+    id: "producao-audiovisual",
+    title: "Produção Audiovisual",
+    area: "Produção Audiovisual",
+    categories: ["audiovisual"],
+    summary: "Videoclipes independentes: direção de cena, direção de arte, captação e montagem.",
+    cover: src("creative-portfolio.jpg"),
+    projects: [
       {
-        label: "Ver série no Behance",
-        url: "https://www.behance.net/gallery/186559613/fotografia-de-videoclipe",
+        id: "alicerce-abstrato",
+        title: "Videoclipe Alicerce Abstrato",
+        client: "Alicerce Abstrato",
+        year: "2023",
+        role: "Fotografia, direção de arte e captação",
+        description:
+          "Videoclipe e fotos de still do grupo Alicerce Abstrato, feitos em janeiro de 2023. Luz baixa, contraste alto e foco nos rostos.",
+        media: [
+          drive("1OWF1u6q7lr5z1RLXOnXBus_w9SC7iY_v", "Videoclipe Alicerce Abstrato"),
+          photo("creative-portfolio.jpg"),
+          photo("direcao-arte.jpg"),
+          photo("Portfólio fotografico 01.jpg"),
+          photo("portfolio fotografico 02.jpg"),
+        ],
+        links: [
+          {
+            label: "Ver série no Behance",
+            url: "https://www.behance.net/gallery/186559613/fotografia-de-videoclipe",
+          },
+        ],
+      },
+      {
+        id: "futuro-melhor",
+        title: "Videoclipe Futuro Melhor",
+        client: "Alicerce Abstrato",
+        role: "Direção de cena, direção de arte, captação e edição",
+        description:
+          "Videoclipe independente para o grupo Alicerce Abstrato. Cuidei da direção de cena, da arte, da gravação e da montagem.",
+        media: [photo("futuro-melhor.jpg")],
+      },
+      {
+        id: "criart",
+        title: "Videoclipe - grupo Criart",
+        client: "Grupo CRIART",
+        role: "Direção de cena, captação e edição",
+        description: "Videoclipe em formato de sessão experimental para o grupo CRIART.",
+        media: [photo("criart.jpg")],
+      },
+      {
+        id: "videoclipe-experimental",
+        title: "Videoclipe experimental",
+        role: "Captação e edição",
+        description: "Videoclipe com silhueta, contraluz e paisagem como linguagem principal.",
+        media: [photo("videoclipe-experimental.jpg")],
       },
     ],
   },
+
+  // 3 ─ Videomaker & Social Media
   {
-    id: "fotos-bares",
-    title: "Fotos de produto para bares e restaurantes",
-    client: "Clientes Cato Mídias",
-    categories: ["fotografia"],
-    role: "Fotografia de produto",
-    description:
-      "Fotos de pratos, drinks e cardápio para uso em redes sociais, cardápio e divulgação. Trabalho feito pela Cato Mídias.",
-    images: [img("fotos-bares")],
+    id: "videomaker-social-media",
+    title: "Videomaker & Social Media",
+    area: "Produção Audiovisual",
+    categories: ["audiovisual"],
+    summary: "Reels e conteúdo contínuo para artistas da cena do samba.",
+    cover: src("rafaela-vaz-video.jpg"),
+    projects: [
+      {
+        id: "rafaela-vaz",
+        title: "Vídeos para Rafaela Vaz",
+        client: "Rafaela Vaz",
+        role: "Videomaker e social media",
+        description: "Reels para o perfil da artista, com foco na divulgação de shows.",
+        media: [photo("rafaela-vaz-video.jpg")],
+        links: [
+          { label: "Reel 1", url: "https://www.instagram.com/reel/C9zzlAsJpJn/" },
+          { label: "Reel 2", url: "https://www.instagram.com/reel/C8hbgD2uIRQ/" },
+          { label: "Reel 3", url: "https://www.instagram.com/reel/C9LTYF5O26e/" },
+          { label: "Reel 4", url: "https://www.instagram.com/reel/C-frw8Suu0q/" },
+        ],
+      },
+      {
+        id: "renatinho",
+        title: "Vídeos para Renatinho",
+        client: "Renatinho",
+        role: "Produtor e videomaker",
+        description: "Produção, gravação e edição de Reels para o perfil do músico.",
+        media: [photo("renatinho.jpg")],
+        links: [
+          { label: "Reel 1", url: "https://www.instagram.com/reel/C4JYx83PzZ8/" },
+          { label: "Reel 2", url: "https://www.instagram.com/reel/C-n4eVTSXyE/" },
+          { label: "Reel 3", url: "https://www.instagram.com/reel/C8RspjXuYCT/" },
+          { label: "Reel 4", url: "https://www.instagram.com/reel/DEDkVmgBLF9/" },
+        ],
+      },
+    ],
   },
 
-  // ───────────── AUDIOVISUAL & CLIPES ─────────────
+  // 4 ─ Design Gráfico
   {
-    id: "futuro-melhor",
-    title: "Videoclipe “Futuro Melhor”",
-    client: "Alicerce Abstrato",
-    categories: ["audiovisual"],
-    role: "Direção de cena, direção de arte, captação e edição",
-    description:
-      "Videoclipe independente para o grupo Alicerce Abstrato. Cuidei da direção de cena, da arte, da gravação e da montagem.",
-    images: [img("futuro-melhor"), img("direcao-arte")],
-  },
-  {
-    id: "criart",
-    title: "Videoclipe — Grupo CRIART",
-    client: "Grupo CRIART",
-    categories: ["audiovisual"],
-    role: "Direção de cena, captação e edição",
-    description: "Videoclipe em formato de sessão experimental para o grupo CRIART.",
-    images: [img("criart")],
-  },
-  {
-    id: "videoclipe-experimental",
-    title: "Videoclipe experimental",
-    categories: ["audiovisual"],
-    role: "Captação e edição",
-    description:
-      "Videoclipe com silhueta, contraluz e paisagem como linguagem principal.",
-    images: [img("videoclipe-experimental")],
-  },
-  {
-    id: "mini-doc",
-    title: "Mini doc “Dança, África e Comunidade”",
-    categories: ["audiovisual", "cultura"],
-    role: "Captação e edição",
-    description:
-      "Minidocumentário sobre dança, matriz africana e vida em comunidade.",
-    images: [img("mini-doc"), img("edicao-montagem")],
-  },
-  {
-    id: "bate-papo-com-cavaco",
-    title: "Bate-Papo com Cavaco",
-    client: "Renatinho",
-    categories: ["audiovisual", "cultura"],
-    role: "Produção audiovisual: planejamento, execução e edição",
-    description:
-      "Série de entrevistas em vídeo sobre samba e cavaquinho, publicada no YouTube. Cuidei do planejamento, da gravação e da edição dos episódios.",
-    images: [img("bate-papo-cavaco"), img("bate-papo-logo")],
-    links: [
-      { label: "Episódio — Rafaela Vaz", url: "https://youtu.be/I9XB_LvmpVs" },
-      { label: "Episódio — Rafinha", url: "https://youtu.be/zbU8pqLUqDg" },
-      { label: "Episódio — Alessandro", url: "https://youtu.be/ChvNHQOYoqI" },
-      { label: "Episódio — Fuminho", url: "https://youtu.be/btyANoZMvV0" },
-      { label: "Episódio — Seu Luizinho", url: "https://youtu.be/5CA1rkP6gIw" },
+    id: "design-grafico",
+    title: "Design Gráfico",
+    area: "Design Gráfico",
+    categories: ["design"],
+    summary: "Identidades visuais, cartazes e social media para cultura e gastronomia.",
+    cover: src("afro-embaixadores.jpg"),
+    projects: [
+      {
+        id: "social-gastronomia",
+        title: "Design e social media para gastronomia",
+        client: "Nova Brasa, Ponto do Chopp, Empório Cervejeiro, Cascata",
+        role: "Design, social media e foto (via Cato Mídias)",
+        description:
+          "Peças de promoção, agenda semanal e cardápio para bares e restaurantes atendidos pela Cato Mídias.",
+        media: [
+          geral("foto-espaco-02.png"),
+          geral("foto-espaco-01.png"),
+          geral("foto-espaco-03.png"),
+          geral("foto-espaco-04.png"),
+          geral("foto-divulgacao-01.png"),
+          geral("foto-divulgacao-02.png"),
+          ...range(1, 3).map((n) => geral(`foto-${n}.png`)),
+          geral("foto-04.png"),
+          geral("foto-04.PNG"),
+          ...range(5, 15).map((n) => geral(`foto-${n}.png`)),
+          geral("foto-16.png"),
+          geral("foto-16.PNG"),
+          ...range(17, 25).map((n) => geral(`foto-${n}.png`)),
+          geral("Criativos Bares e Restaurantes- para site cato - 25.png"),
+          geral("Criativos Bares e Restaurantes- para site cato - 30.png"),
+          geral("IMG_5088.PNG"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS.png"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS(1).png"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS(2).png"),
+          geral("IMG_5087.PNG"),
+          photo("emporio-cervejeiro.jpg"),
+        ],
+        links: [
+          { label: "Perfil do Empório Cervejeiro", url: "https://www.instagram.com/emporiocervejeirorp" },
+        ],
+      },
+      {
+        id: "agenda-rafaela-vaz",
+        title: "Agenda de shows Rafaela Vaz",
+        client: "Rafaela Vaz",
+        role: "Flyers e banners",
+        description: "Peças mensais de agenda de shows para as redes da artista.",
+        media: [photo("rafaela-vaz-agenda.jpg")],
+      },
+      {
+        id: "coletivo-art",
+        title: "Cartazes do coletivo art",
+        client: "Coletivo ART / Batalha da Art",
+        role: "Design e colagem",
+        description:
+          "Onde comecei no design: cartazes e capas para eventos de hip hop, feitos com colagem e muita pesquisa de referência.",
+        media: [
+          photo("escola-mcs.jpg"),
+          photo("all-white.jpg"),
+          photo("dj-fosco.jpg"),
+          photo("01.jpg"),
+          photo("02.jpg"),
+          photo("03.jpg"),
+        ],
+      },
+      {
+        id: "rastro-do-meu-passo",
+        title: "O rastro do meu passo",
+        year: "2024",
+        role: "Identidade visual e materiais gráficos",
+        description:
+          "Projeto sobre descarte de lixo e hábitos de consumo. A identidade usa sobreposição, texturas e tipografia recortada para mostrar que o lixo não some: ele se transforma.",
+        media: [photo("o rastro do meu passo.jpg"), photo("rastro-passo.jpg")],
+        links: [
+          { label: "Ver perfil do projeto", url: "https://www.instagram.com/orastrodomeupasso" },
+        ],
+      },
+      {
+        id: "bate-papo-identidade",
+        title: "Identidade Visual - Bate Papo com Cavaco",
+        client: "Renatinho",
+        role: "Conceito, logotipo e identidade visual",
+        description:
+          "Símbolo que junta uma folha de partitura com o contorno do mapa do Brasil: música como forma de guardar a história do samba e do cavaquinho.",
+        media: [photo("bate papo com cavaco.jpg"), photo("bate-papo-logo.jpg")],
+        links: [
+          { label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" },
+        ],
+      },
+      {
+        id: "afro-embaixadores",
+        title: "Festival da Cultura Afro-Brasileira",
+        client: "Escola de Samba Embaixadores",
+        role: "Conceito, identidade visual e peças de divulgação",
+        description:
+          "Identidade do Festival Afro Embaixadores. Cores, grafismos de inspiração africana e a bandeira brasileira para falar de ancestralidade e pertencimento.",
+        media: [photo("festival afroembaixadores.jpg"), photo("afro-embaixadores.jpg")],
+      },
+      {
+        id: "interbatalhas-016",
+        title: "Interbatalhas 016",
+        year: "2023",
+        role: "Idealização, produção, mestre de cerimônia e design",
+        description:
+          "Evento que reuniu as organizações de batalha de rima de Ribeirão Preto em uma única edição. Curadoria e organização minha e da Tori, em 3 meses de preparação. A comunicação foi feita em formato de jornal, com todas as informações do circuito.",
+        media: [photo("interbatalhas-capa.jpg"), photo("jornal-art.jpg")],
+      },
     ],
   },
-  {
-    id: "rafaela-vaz",
-    title: "Vídeos para Rafaela Vaz",
-    client: "Rafaela Vaz",
-    categories: ["audiovisual"],
-    role: "Videomaker e social media",
-    description:
-      "Reels para o perfil da artista, com foco na divulgação de shows.",
-    images: [img("rafaela-vaz-video")],
-    links: [
-      { label: "Reel 1", url: "https://www.instagram.com/reel/C9zzlAsJpJn/" },
-      { label: "Reel 2", url: "https://www.instagram.com/reel/C8hbgD2uIRQ/" },
-      { label: "Reel 3", url: "https://www.instagram.com/reel/C9LTYF5O26e/" },
-      { label: "Reel 4", url: "https://www.instagram.com/reel/C-frw8Suu0q/" },
-    ],
-  },
-  {
-    id: "renatinho",
-    title: "Vídeos para Renatinho",
-    client: "Renatinho",
-    categories: ["audiovisual"],
-    role: "Produtor e videomaker",
-    description: "Produção, gravação e edição de Reels para o perfil do músico.",
-    images: [img("renatinho")],
-    links: [
-      { label: "Reel 1", url: "https://www.instagram.com/reel/C4JYx83PzZ8/" },
-      { label: "Reel 2", url: "https://www.instagram.com/reel/C-n4eVTSXyE/" },
-      { label: "Reel 3", url: "https://www.instagram.com/reel/C8RspjXuYCT/" },
-      { label: "Reel 4", url: "https://www.instagram.com/reel/DEDkVmgBLF9/" },
-    ],
-  },
+
+  // 5 ─ Audiovisual: Trabalhos Comerciais
   {
     id: "trabalhos-comerciais",
-    title: "Trabalhos comerciais: stop motion, foto e vídeo",
-    categories: ["audiovisual"],
-    role: "Captação, stop motion e edição",
-    description:
-      "Peças curtas para marcas e projetos, em formatos diferentes: stop motion, foto e vídeo vertical.",
-    images: [img("trabalhos-comerciais")],
-    links: [
-      { label: "Reel 1", url: "https://www.instagram.com/reel/DIwOPceMW-d/" },
-      { label: "Reel 2", url: "https://www.instagram.com/reel/C2NyP--PsDe/" },
-      { label: "Reel 3", url: "https://www.instagram.com/reel/C-qkkTny72P/" },
-    ],
-  },
-  {
-    id: "bares-restaurantes",
-    title: "Vídeos para bares e restaurantes",
-    client: "Cascata Quintino II, Ponto do Chopp, Nova Brasa e outros",
-    categories: ["audiovisual"],
-    role: "Captação e edição (via Cato Mídias)",
-    description:
-      "Reels de cardápio, promoções e ambiente para negócios de gastronomia em Ribeirão Preto. Trabalho contínuo feito pela Cato Mídias.",
-    images: [img("rodizio"), img("cascata"), img("nova-brasa-video")],
-    links: [
-      { label: "Rodízio", url: "https://www.instagram.com/reel/C4LPKFAr6vd/" },
-      { label: "Cascata", url: "https://www.instagram.com/reel/DPABkI3kauN/" },
-      { label: "Reel 3", url: "https://www.instagram.com/reel/DAl14cryoh6/" },
-      { label: "Nova Brasa", url: "https://www.instagram.com/reel/DNyDLBDQLaP/" },
-    ],
-  },
-  {
-    id: "empreendedores-lojas",
-    title: "Conteúdo para lojas e empreendedores",
-    client: "Barbearia Wolf, Power Store, Trend Blend",
+    title: "Audiovisual: Trabalhos Comerciais",
+    area: "Produção Audiovisual",
     categories: ["audiovisual", "fotografia"],
-    role: "Foto e vídeo",
-    description:
-      "Fotos e vídeos de ambiente, produto e atendimento para negócios locais.",
-    images: [img("barbearia-wolf"), img("power-store")],
-  },
-  {
-    id: "dia-dos-namorados",
-    title: "Campanha de Dia dos Namorados",
-    categories: ["audiovisual"],
-    role: "Direção de cena, captação e edição",
-    description: "Vídeo de campanha sazonal em produção independente.",
-    images: [img("dia-namorados")],
-  },
-
-  // ───────────── CULTURA & EVENTOS ─────────────
-  {
-    id: "roda-de-samba",
-    title: "Roda de Samba do Presidente",
-    client: "Tardezinha com os Neguinhos da Vila",
-    categories: ["cultura", "fotografia"],
-    role: "Fotografia e vídeo de evento",
-    description:
-      "Cobertura da roda de samba: músicos, público e os momentos fortes da tarde.",
-    images: [img("roda-samba"), img("samba-presidente-video")],
-    links: [
+    summary: "Stop motion, Reels e fotos para bares, restaurantes, lojas e empreendedores locais.",
+    cover: src("fotos-bares.jpg"),
+    projects: [
       {
-        label: "Shows, festas e casamentos no Behance",
-        url: "https://www.behance.net/gallery/204376597/shows-festas-casamentos",
+        id: "bares-restaurantes",
+        title: "Vídeos para bares e restaurantes",
+        client: "Cascata Quintino II, Ponto do Chopp, Nova Brasa e outros",
+        role: "Captação, stop motion e edição (via Cato Mídias)",
+        description:
+          "Reels de cardápio, promoções e ambiente para negócios de gastronomia em Ribeirão Preto. Trabalho contínuo feito pela Cato Mídias.",
+        media: [
+          drive("1Th_GFxIin2OQSTiHh-O456w62OKEHpz4", "Stop motion gastronômico 01"),
+          drive("1q3lxU1EFP1hq7gld1XGcHllhw3s2234Z", "Stop motion gastronômico 02"),
+          drive("1Tq8CSFxurc6wr_TBDVNEBPhR-8oVHqE3", "Stop motion gastronômico 03"),
+          drive("1RnnPB4iaT0-Gkhp7a6k1raK9-T5ssv-l", "Stop motion gastronômico 04"),
+          drive("1wLNhp4QlXYX04W447bsEOY9JhjzSyNkk", "Stop motion gastronômico 05"),
+          photo("fotos-bares.jpg"),
+          photo("rodizio.jpg"),
+          photo("cascata.jpg"),
+          photo("nova-brasa-video.jpg"),
+        ],
+        links: [
+          { label: "Rodízio", url: "https://www.instagram.com/reel/C4LPKFAr6vd/" },
+          { label: "Cascata", url: "https://www.instagram.com/reel/DPABkI3kauN/" },
+          { label: "Reel 3", url: "https://www.instagram.com/reel/DAl14cryoh6/" },
+          { label: "Nova Brasa", url: "https://www.instagram.com/reel/DNyDLBDQLaP/" },
+        ],
+      },
+      {
+        id: "empreendedores-lojas",
+        title: "Conteúdo para lojas e empreendedores",
+        client: "Barbearia Wolf, Power Store, Trend Blend",
+        role: "Foto, vídeo e stop motion",
+        description:
+          "Fotos e vídeos de ambiente, produto e atendimento para negócios locais, além de campanhas sazonais em stop motion e vídeo vertical.",
+        media: [
+          drive("1963FgbLv7JVh0c8T3GqtLv2cb20ApcGt", "Stop motion 01"),
+          photo("barbearia-wolf.jpg"),
+          photo("power-store.jpg"),
+          photo("trabalhos-comerciais.jpg"),
+          photo("dia-namorados.jpg"),
+        ],
+        links: [
+          { label: "Reel 1", url: "https://www.instagram.com/reel/DIwOPceMW-d/" },
+          { label: "Reel 2", url: "https://www.instagram.com/reel/C2NyP--PsDe/" },
+          { label: "Reel 3", url: "https://www.instagram.com/reel/C-qkkTny72P/" },
+        ],
       },
     ],
   },
-  {
-    id: "interbatalhas-cobertura",
-    title: "Cobertura do Interbatalhas",
-    client: "Batalha da Art",
-    categories: ["cultura", "audiovisual"],
-    role: "Captação e edição",
-    description:
-      "Registro de uma edição do Interbatalhas, projeto da Batalha da Art: as batalhas, o público e a cena de rap de Ribeirão Preto.",
-    images: [img("interbatalhas-cobertura")],
-    links: [
-      { label: "Ver vídeo", url: "https://www.instagram.com/reel/CtZ56x9xbu5/" },
-    ],
-  },
-  {
-    id: "sebastiao-aguiar",
-    title: "Encerramento de oficinas — Escola Sebastião Aguiar II",
-    categories: ["cultura", "audiovisual"],
-    role: "Captação e edição",
-    description:
-      "Registro do encontro que fechou um ciclo de oficinas culturais na escola, com batalha de rimas e sarau dos alunos.",
-    images: [img("sebastiao-aguiar")],
-    links: [
-      { label: "Ver vídeo", url: "https://www.instagram.com/reel/CiyXTKCA-zp/" },
-    ],
-  },
-  {
-    id: "interbatalhas-016",
-    title: "Interbatalhas 016",
-    year: "2023",
-    categories: ["cultura", "design"],
-    role: "Idealização, produção, mestre de cerimônia e design",
-    description:
-      "Evento que reuniu as organizações de batalha de rima de Ribeirão Preto em uma única edição. Curadoria e organização minha e da Tori, em 3 meses de preparação. A comunicação foi feita em formato de jornal, com todas as informações do circuito.",
-    images: [img("interbatalhas-capa"), img("jornal-art")],
-  },
-  {
-    id: "canva-para-curiosos",
-    title: "Oficina “Canva para Curiosos”",
-    client: "Sesc Ribeirão Preto",
-    year: "2024",
-    categories: ["cultura", "design"],
-    role: "Idealização e facilitação",
-    description:
-      "Oficina de design no Sesc Ribeirão Preto, em novembro de 2024: quatro encontros sobre composição e criação de peças gráficas no Canva. Duas turmas, cada uma com mais de 15 alunos.",
-    images: [img("canva-curiosos")],
-  },
 
-  // ───────────── DESIGN & IDENTIDADE ─────────────
+  // 6 ─ Oficinas
   {
-    id: "afro-embaixadores",
-    title: "Festival da Cultura Afro-Brasileira",
-    client: "Escola de Samba Embaixadores",
-    categories: ["design", "cultura"],
-    role: "Conceito, identidade visual e peças de divulgação",
-    description:
-      "Identidade do Festival Afro Embaixadores. Cores, grafismos de inspiração africana e a bandeira brasileira para falar de ancestralidade e pertencimento.",
-    images: [img("afro-embaixadores")],
-  },
-  {
-    id: "bate-papo-identidade",
-    title: "Identidade visual — Bate-Papo com Cavaco",
-    client: "Renatinho",
-    categories: ["design"],
-    role: "Conceito, logotipo e identidade visual",
-    description:
-      "Símbolo que junta uma folha de partitura com o contorno do mapa do Brasil: música como forma de guardar a história do samba e do cavaquinho.",
-    images: [img("bate-papo-logo")],
-    links: [
-      { label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" },
-    ],
-  },
-  {
-    id: "rastro-do-meu-passo",
-    title: "O Rastro do Meu Passo — Metamorfose",
-    year: "2024",
-    categories: ["design"],
-    role: "Identidade visual e materiais gráficos",
-    description:
-      "Projeto sobre descarte de lixo e hábitos de consumo. A identidade usa sobreposição, texturas e tipografia recortada para mostrar que o lixo não some: ele se transforma.",
-    images: [img("rastro-passo")],
-    links: [
-      { label: "Ver perfil do projeto", url: "https://www.instagram.com/orastrodomeupasso" },
-    ],
-  },
-  {
-    id: "coletivo-art",
-    title: "Cartazes do coletivo ART",
-    client: "Coletivo ART / Batalha da Art",
-    categories: ["design", "cultura"],
-    role: "Design e colagem",
-    description:
-      "Onde comecei no design: cartazes e capas para eventos de hip hop, feitos com colagem e muita pesquisa de referência.",
-    images: [img("escola-mcs"), img("all-white"), img("dj-fosco")],
-  },
-  {
-    id: "agenda-rafaela-vaz",
-    title: "Agenda de shows — Rafaela Vaz",
-    client: "Rafaela Vaz",
-    categories: ["design"],
-    role: "Flyers e banners",
-    description: "Peças mensais de agenda de shows para as redes da artista.",
-    images: [img("rafaela-vaz-agenda")],
-  },
-  {
-    id: "social-gastronomia",
-    title: "Design e social media para gastronomia",
-    client: "Empório Cervejeiro, Nova Brasa Marmitaria",
-    categories: ["design"],
-    role: "Design, social media e foto (via Cato Mídias)",
-    description:
-      "Peças de promoção, agenda semanal e cardápio para bares e restaurantes atendidos pela Cato Mídias.",
-    images: [img("emporio-cervejeiro"), img("nova-brasa-design")],
-    links: [
-      { label: "Perfil do Empório Cervejeiro", url: "https://www.instagram.com/emporiocervejeirorp" },
+    id: "oficinas",
+    title: "Oficinas",
+    area: "Educação",
+    categories: ["cultura"],
+    summary: "Oficinas de design e fotografia para quem está começando.",
+    cover: src("descomplica foto (FIL 2025) CAPA.JPG"),
+    projects: [
+      {
+        id: "canva-para-curiosos",
+        title: "Canva para curiosos",
+        client: "Sesc Ribeirão Preto",
+        year: "2024",
+        role: "Idealização e facilitação",
+        description:
+          "Oficina de design no Sesc Ribeirão Preto, em novembro de 2024: quatro encontros sobre composição e criação de peças gráficas no Canva. Duas turmas, cada uma com mais de 15 alunos.",
+        media: [
+          drive("13sZttU-q-dFfu1FKxGzYDmIQQMVvGeDA", "Canva para curiosos — vídeo"),
+          photo("Canva para curiosos 01.jpg"),
+          photo("Canva para curiosos 02.jpg"),
+        ],
+      },
+      {
+        id: "descomplicando-fotografia",
+        title: "Descomplicando a fotografia com o celular",
+        year: "2025",
+        role: "Idealização e facilitação",
+        description:
+          "Oficina prática de fotografia com o celular: luz, enquadramento e composição usando só o que já está no bolso.",
+        media: [
+          photo("descomplica foto (FIL 2025) CAPA.JPG"),
+          photo("descomplica foto (FIL 2025) 01.JPG"),
+          photo("descomplica foto (FIL 2025) 02.JPG"),
+          photo("descomplica foto (FIL 2025) 03.JPG"),
+        ],
+      },
     ],
   },
 
-  // ───────────── WEB & SISTEMAS ─────────────
+  // 7 ─ Cobertura de eventos
   {
-    id: "site-cato",
-    title: "Site da Cato Mídias",
-    client: "Cato Mídias",
-    categories: ["web"],
-    role: "Design e desenvolvimento full-stack",
-    description:
-      "Site institucional da agência, do layout ao código. Mostra serviços, trabalhos e leva o cliente direto para o contato.",
-    images: [],
-    links: [{ label: "Abrir realliving.website", url: "https://realliving.website" }],
+    id: "cobertura-eventos",
+    title: "Cobertura de eventos",
+    area: "Fotografia e vídeo de evento",
+    categories: ["cultura", "fotografia"],
+    summary: "Batalhas, rodas de samba, encontros culturais e cerimônias registrados de perto.",
+    cover: src("1746370201078.jpg"),
+    projects: [
+      {
+        id: "interbatalhas-cobertura",
+        title: "Cobertura do Interbatalhas",
+        client: "Batalha da Art",
+        role: "Captação e edição",
+        description:
+          "Registro de uma edição do Interbatalhas, projeto da Batalha da Art: as batalhas, o público e a cena de rap de Ribeirão Preto.",
+        media: [photo("interbatalhas-cobertura.jpg")],
+        links: [{ label: "Ver vídeo", url: "https://www.instagram.com/reel/CtZ56x9xbu5/" }],
+      },
+      {
+        id: "sebastiao-aguiar",
+        title: "Encerramento de oficinas — Escola Sebastião Aguiar II",
+        role: "Captação e edição",
+        description:
+          "Registro do encontro que fechou um ciclo de oficinas culturais na escola, com batalha de rimas e sarau dos alunos.",
+        media: [photo("sebastiao-aguiar.jpg")],
+        links: [{ label: "Ver vídeo", url: "https://www.instagram.com/reel/CiyXTKCA-zp/" }],
+      },
+      {
+        id: "roda-de-samba",
+        title: "Roda de samba do presidente",
+        client: "Tardezinha com os Neguinhos da Vila",
+        role: "Fotografia e vídeo de evento",
+        description: "Cobertura da roda de samba: músicos, público e os momentos fortes da tarde.",
+        media: [photo("roda-samba.jpg"), photo("samba-presidente-video.jpg")],
+        links: [
+          {
+            label: "Shows, festas e casamentos no Behance",
+            url: "https://www.behance.net/gallery/204376597/shows-festas-casamentos",
+          },
+        ],
+      },
+      {
+        id: "encontro-capoeira",
+        title: "Encontro Nacional de Capoeira",
+        role: "Fotografia de evento",
+        description:
+          "Cobertura completa do encontro: rodas, maculelê, dança afro, falas e a troca entre mestres e alunos.",
+        media: [
+          ...[
+            "1746370201078.jpg", "1746370111478.jpg", "1746370283825.jpg", "1746370442945 (1).jpg",
+            "1746370509447.jpg", "1746370689366.jpg", "1746370834772.jpg", "1746369295307.jpg",
+            "1746369511331.jpg", "1746368356482.jpg", "1746368831990.jpg", "1746368886221.jpg",
+            "1746371730347.jpg", "1746371843216.jpg", "1746371986873.jpg", "1746372262525.jpg",
+            "1746372341360.jpg", "1746372386890.jpg", "1746372435414.jpg", "1746372490540.jpg",
+            "1746372688074.jpg", "1746372732255.jpg", "1746372811076.jpg", "1746372826094.jpg",
+            "1746372918244.jpg", "1746373092932.jpg", "1746373290359.jpg", "1746373744144.jpg",
+            "1746373799237.jpg", "1746373831308.jpg", "1746373902135.jpg", "1746373996784.jpg",
+            "1746374233238.jpg", "1746374271379.jpg", "1746374489973.jpg", "1746374697699.jpg",
+            "1746374797145.jpg", "1746374817132.jpg", "1746374875154.jpg", "1746374999666.jpg",
+            "1746375108501.jpg", "1746375141097.jpg", "1746375420755.jpg", "1746375441401.jpg",
+            "1746375464582.jpg", "1746375621754.jpg", "1746375648995.jpg", "1746375702258.jpg",
+            "1746249939942.jpg", "1746249968944.jpg", "1746250076309-01.jpeg",
+            "1746250161845-01.jpeg", "1746250318723-01.jpeg", "1746250537509-01.jpeg",
+            "Encontro Nacional de Capoeira 01.JPG", "Encontro Nacional de Capoeira 03.JPG",
+          ].map((f) => photo(f)),
+          ...[
+            "1746136452790 (1).jpg", "1746136973477.jpg", "1746137032771.jpg", "1746137074507.jpg",
+            "1746137282876.jpg", "1746137479116.jpg", "1746137722899.jpg", "1746137827464.jpg",
+            "1746137927799-01.jpeg", "1746214052075.jpg", "1746214675493.jpg", "1746215094567.jpg",
+            "1746246009858-01.jpeg", "1746246282507 (1).jpg", "1746246693929.jpg",
+            "1746247022180 (1).jpg", "1746247448924-01.jpeg", "1746247907232-01.jpeg",
+            "1746248215010.jpg", "1746248445233.jpg", "1746248879057.jpg", "1746248932547.jpg",
+            "1746249256413.jpg", "1746249519527.jpg", "1746249613766.jpg", "1746249705468.jpg",
+            "1746249874616.jpg", "1746249901719.jpg", "1746250974866.jpg", "1746251069798.jpg",
+            "AirBrush_20250502153849.jpg",
+          ].map((f) => geral(f)),
+        ],
+      },
+      {
+        id: "casamentos",
+        title: "Casamentos e cerimônias",
+        role: "Fotografia de evento",
+        description:
+          "Casamentos registrados com calma e proximidade: os detalhes, a família e os momentos que passam rápido.",
+        media: [
+          ...range(1, 5).map((n) => geral(`leonardo e lara ${n}.jpg`)),
+          ...range(1, 5).map((n) => geral(`rosilene ${n}.jpg`)),
+          ...range(1, 4).map((n) => geral(`dejair ${n}.jpg`)),
+          geral("Lucas e Daniele 01.jpg"),
+          geral("Lucas e Daniele 02.jpg"),
+        ],
+      },
+    ],
   },
+
+  // 8 ─ Documentários e vídeos para YouTube
+  {
+    id: "documentarios-youtube",
+    title: "Documentários e vídeos para YouTube",
+    area: "Produção Audiovisual",
+    categories: ["audiovisual", "cultura"],
+    summary: "Formatos longos sobre cultura negra, samba e comunidade.",
+    cover: src("mini-doc.jpg"),
+    projects: [
+      {
+        id: "mini-doc",
+        title: "Mini doc Dança, África e Comunidade",
+        role: "Captação e edição",
+        description: "Minidocumentário sobre dança, matriz africana e vida em comunidade.",
+        media: [
+          drive("12cHodgAYjSTwJDAcNzvPANBQfcPD7jdC", "Dança, África e Comunidade"),
+          photo("mini-doc.jpg"),
+          photo("edicao-montagem.jpg"),
+        ],
+      },
+      {
+        id: "bate-papo-com-cavaco",
+        title: "Bate Papo com Cavaco",
+        client: "Renatinho",
+        role: "Produção audiovisual: planejamento, execução e edição",
+        description:
+          "Série de entrevistas em vídeo sobre samba e cavaquinho, publicada no YouTube. Cuidei do planejamento, da gravação e da edição dos episódios.",
+        media: [
+          youtube("I9XB_LvmpVs", "Episódio — Rafaela Vaz"),
+          youtube("zbU8pqLUqDg", "Episódio — Rafinha"),
+          youtube("ChvNHQOYoqI", "Episódio — Alessandro"),
+          youtube("btyANoZMvV0", "Episódio — Fuminho"),
+          youtube("5CA1rkP6gIw", "Episódio — Seu Luizinho"),
+          photo("bate-papo-cavaco.jpg"),
+        ],
+        links: [{ label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" }],
+      },
+    ],
+  },
+];
+
+/** Total de fotos e vídeos de uma coleção (mostrado no card). */
+export function collectionCounts(c: Collection) {
+  let photos = 0;
+  let videos = 0;
+  for (const p of c.projects)
+    for (const m of p.media) {
+      if (m.type === "image") photos++;
+      else videos++;
+    }
+  return { photos, videos };
+}
+
+/**
+ * Vídeos da pasta "Vídeos" do Drive com nome genérico, que ainda não foram ligados a um projeto.
+ * Para usar: copie o id para o `media` do projeto certo com drive(id, "Título").
+ */
+export const DRIVE_PENDING: { id: string; file: string }[] = [
+  { id: "1uQPha3SuIUf6oJOkuebhdXcQL_4GiZ7H", file: "Apresentação Cael Videomaker.mov" },
+  { id: "1DEv0e1vdObQJq_dz7TsxQN4foauxDYVd", file: "video-01.mp4 (31 MB)" },
+  { id: "1fva-4SrCJv_GQvyZ2UYBdhTViBvoixsG", file: "video-01.mp4 (61 MB)" },
+  { id: "1SNS1BnjTZ1jH10Wnv39E8o6fDRoYpM7o", file: "video-02.mp4" },
+  { id: "1u7etiJwesge-Yj5fPNpYnsvDq4eWz5iI", file: "video-03.mp4" },
+  { id: "1ttlfRdIVegQnzw23EkNe_KHanrCWqBKr", file: "video-04.mp4" },
+  { id: "1P1OJl7qzl4X2Z1v0ZBUjBYsIaBE7-Una", file: "video-divulgacao-01.mp4" },
+  { id: "1XawbJV9Wa-1d1npK8HyLjefOZV340kZo", file: "video-divulgacao-02.mp4" },
+  { id: "1AKTyOhYakpZCHnEA7AfgSaaNUuiTW6e5", file: "video-divulgacao-03.mp4" },
+  { id: "14KiOBE2r4VyF9dvM9gIOJtOuxSyITgzy", file: "video-apresentacao-01.mp4" },
+  { id: "122B3v03jLz9FTJPF5LT3xsiPhxgGaXm0", file: "video-apresentacao-02.mp4" },
+  { id: "11UK4lWq0n-f1zgOZthmMnMMAHq0dq7Yf", file: "2.mp4" },
+  { id: "1SpfwPGCcjNpC3ONiJXv9qoRe0or2J1vO", file: "Canva Video Export.mp4" },
 ];

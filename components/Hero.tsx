@@ -16,7 +16,7 @@ const SPECIALTIES: { label: string; category: CategoryId }[] = [
   { label: "Ensaios", category: "fotografia" },
   { label: "Videoclipes", category: "audiovisual" },
   { label: "Eventos e cultura", category: "cultura" },
-  { label: "Direção de arte", category: "design" },
+  { label: "Direção de arte", category: "fotografia" },
   { label: "Design", category: "design" },
 ];
 
@@ -206,8 +206,8 @@ export default function Hero() {
               className="absolute inset-0"
             >
               <Image
-                src="/portfolio/cael-camera.jpg"
-                alt="Cael segurando uma câmera Canon na frente do rosto"
+                src="/portfolio/01.JPG"
+                alt="Cael segurando uma câmera na frente do rosto"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
