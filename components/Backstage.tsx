@@ -11,19 +11,19 @@ const SERVICES = [
   {
     icon: Globe,
     title: "Sites completos",
-    text: "Front-end e back-end. Site institucional, portfólio ou página de vendas, publicado com domínio próprio.",
+    text: "Site institucional, portfólio ou página de vendas com visual de marca grande, rápido no celular e pensado para transformar visita em contato.",
     message: "Olá, Cael! Vim pelo site e quero orçar um site completo.",
   },
   {
     icon: Workflow,
     title: "Sistemas sob medida",
-    text: "Ferramentas internas para organizar pedidos, agenda, clientes ou estoque — feitas para o jeito que o seu negócio já trabalha.",
+    text: "Pedidos, agenda, clientes ou estoque organizados num sistema feito para o seu negócio. Menos planilha, menos erro, mais tempo para vender.",
     message: "Olá, Cael! Vim pelo site e quero orçar um sistema sob medida.",
   },
   {
     icon: Bot,
     title: "Automações com IA",
-    text: "Tarefas repetitivas resolvidas por inteligência artificial: respostas, triagem de mensagens, geração de conteúdo e integrações entre ferramentas.",
+    text: "A inteligência artificial trabalhando por você: atendimento, triagem de mensagens e conteúdo no automático, com as suas ferramentas conectadas.",
     message: "Olá, Cael! Vim pelo site e quero orçar uma automação com IA.",
   },
 ];
@@ -34,7 +34,7 @@ export default function Backstage() {
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index="02">Nos bastidores</SectionLabel>
+            <SectionLabel index="02">Tecnologia que vende</SectionLabel>
             <h2 className="font-display text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
               Sites, sistemas <span className="text-amber">&amp;</span> IA
             </h2>
@@ -42,11 +42,11 @@ export default function Backstage() {
               className="mt-6 max-w-md space-y-4"
               paragraphs={[
                 {
-                  text: "Além da câmera, eu programo. Sou desenvolvedor full-stack: planejo, desenho e codifico o projeto inteiro, do visual ao servidor.",
+                  text: "A mesma visão que dirige uma imagem forte agora constrói a sua presença digital. Como desenvolvedor full-stack, planejo, desenho e codifico o projeto inteiro, do visual ao servidor.",
                   className: "text-lg leading-relaxed text-muted",
                 },
                 {
-                  text: "A vantagem de juntar as duas coisas: o mesmo profissional cuida da imagem, do texto e do código. Menos gente no meio, menos retrabalho.",
+                  text: "O resultado: imagem, texto e código falando a mesma língua. Um só responsável, entrega mais rápida e uma marca coerente do primeiro clique ao fechamento.",
                   className: "leading-relaxed text-muted",
                 },
               ]}
@@ -118,8 +118,8 @@ export default function Backstage() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber">Case · Web</p>
             <h3 className="mt-3 font-display text-3xl font-black">Site da Cato Mídias</h3>
             <p className="mt-4 leading-relaxed text-muted">
-              Site da agência que tenho com a Tori. Fiz o design e o código: estrutura das páginas,
-              apresentação dos serviços e o caminho até o contato.
+              Site da agência que fundei com a Tori. Design e código feitos do zero para apresentar os
+              serviços com clareza e levar o visitante direto ao contato, sem atrito.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
               <div>
@@ -146,7 +146,7 @@ export default function Backstage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
               >
-                Orçar site ou sistema
+                Quero um site que vende
               </a>
             </div>
           </div>

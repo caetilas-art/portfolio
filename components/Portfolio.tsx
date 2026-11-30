@@ -13,6 +13,7 @@ import {
 } from "@/lib/projects";
 import CollectionDrawer from "./CollectionDrawer";
 import Showreel from "./Showreel";
+import ScrollRow from "./ScrollRow";
 import Lightbox from "./Lightbox";
 import { SectionLabel } from "./ui";
 import { FILTER_EVENT } from "@/lib/events";
@@ -59,8 +60,8 @@ export default function Portfolio() {
           </h2>
         </div>
         <p className="max-w-md text-muted">
-          Cada card é uma área de trabalho. Abra para ver os projetos separados por pasta (ou a série
-          completa) e clique em qualquer foto ou vídeo para ver a ficha completa.
+          Projetos reais, entregues para marcas, artistas e eventos. Abra cada área, navegue pelas
+          pastas e veja de perto o padrão de imagem que o seu projeto pode ter.
         </p>
       </div>
 
@@ -68,10 +69,11 @@ export default function Portfolio() {
       <Showreel />
 
       {/* Filtros */}
-      <div
+      <ScrollRow
         role="tablist"
         aria-label="Filtrar por categoria"
-        className="no-scrollbar -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
+        wrapperClassName="-mx-5 mb-10 md:mx-0"
+        className="gap-2 px-5 md:px-0"
       >
         {CATEGORIES.map((c) => {
           const active = filter === c.id;
@@ -101,7 +103,7 @@ export default function Portfolio() {
             </button>
           );
         })}
-      </div>
+      </ScrollRow>
 
       {/* Nível 1 — coleções */}
       <motion.ul layout className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">

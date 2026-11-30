@@ -21,13 +21,13 @@ const code = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Cael · @satigrafia — Fotografia, audiovisual e direção criativa",
+  title: "Cael · @satigrafia — Audiovisual, fotografia e direção criativa que posicionam e vendem",
   description:
-    "Fotógrafo, videomaker e designer em Ribeirão Preto – SP. Ensaios, videoclipes, cobertura de eventos, identidade visual e, nos bastidores, sites e sistemas com IA.",
+    "Imagem com direção e estratégia para marcas, artistas e eventos em Ribeirão Preto – SP: videoclipes, ensaios, cobertura de eventos, design e sites que vendem.",
   openGraph: {
     title: "Cael · @satigrafia",
     description:
-      "Fotografia, audiovisual e direção criativa em Ribeirão Preto – SP.",
+      "Audiovisual, fotografia e direção criativa que posicionam e vendem.",
     images: ["/portfolio/01.JPG"],
     locale: "pt_BR",
     type: "website",
