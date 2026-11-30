@@ -14,7 +14,7 @@ npm run build    # build de produção
 
 | O quê | Arquivo |
 |---|---|
-| Projetos do portfólio (título, texto, links, fotos, categoria) | `lib/projects.ts` |
+| Coleções, subpastas, fotos e vídeos do portfólio | `lib/projects.ts` |
 | WhatsApp, e-mail, Instagram, site da Cato | `lib/site.ts` |
 | Cores e fontes | `app/globals.css` (bloco `@theme`) e `app/layout.tsx` |
 | Ordem das seções | `app/page.tsx` |
@@ -22,7 +22,7 @@ npm run build    # build de produção
 ### Seções (`components/`)
 1. `Hero.tsx` — headline assimétrica animada; pílulas que levam a Trabalhos já filtrando
 2. `Marquee.tsx` — faixa dupla que corre em sentidos opostos e acelera com a rolagem
-3. `Portfolio.tsx` + `Lightbox.tsx` — filtros por categoria e modal com ficha técnica
+3. `Portfolio.tsx` → `CollectionDrawer.tsx` → `Lightbox.tsx` — portfólio em 3 níveis: card da coleção, painel com as subpastas (abas) e Lightbox com foto/vídeo + ficha técnica
 4. `Backstage.tsx` — Sites, sistemas & IA (texto com efeito de escrita, cards vivos) e o case da Cato com `CatoEmblem.tsx` (emblema giratório)
 5. `About.tsx` — trajetória, ferramentas com nota didática e "Com quem falar"
 6. `Contact.tsx` — card glass, seletor de serviço e prévia em balão de chat → WhatsApp
@@ -38,13 +38,15 @@ emblema em SVG no lugar.
 As notas didáticas das ferramentas ("o que é" / "como eu uso") ficam no array `TOOLS` em
 `components/About.tsx`. Ajuste o "como eu uso" com exemplos reais seus.
 
-## Imagens
-As fotos em `public/portfolio/` foram recortadas dos PDFs de portfólio, então estão em
-resolução média. Para trocar por originais em alta, salve com **o mesmo nome de arquivo**
-(ex.: `moda-nacional.jpg`) — o código não muda.
-
-Para adicionar fotos a um projeto, coloque o arquivo na pasta e inclua `img("nome")` no
-array `images` dele em `lib/projects.ts`. A primeira imagem é a capa.
+## Imagens e vídeos
+- Fotos originais ficam em `public/portfolio/` e `public/portfolio/gerais/` (as que estavam soltas na raiz).
+- Para adicionar uma foto a um projeto: coloque o arquivo na pasta e inclua `photo("nome.ext")`
+  (ou `geral("nome.ext")` para `gerais/`) no array `media` do projeto em `lib/projects.ts`.
+- Vídeos tocam direto do Google Drive (pasta "Vídeos") com `drive("ID", "Título")`, ou do YouTube
+  com `youtube("ID", "Título")`. O arquivo do Drive precisa estar como "Qualquer pessoa com o link".
+- Vídeos do Drive com nome genérico que ainda não foram ligados a um projeto estão listados em
+  `DRIVE_PENDING`, no fim de `lib/projects.ts`.
+- Projeto sem mídia mostra um estado vazio pronto para receber o material.
 
 ## Deploy (GitHub + Vercel + Hostinger)
 1. Suba o repositório no GitHub e importe na Vercel (detecta Next.js sozinho).

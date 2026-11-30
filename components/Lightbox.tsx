@@ -1,61 +1,53 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import type { CategoryId, Project } from "@/lib/projects";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  driveEmbedUrl,
+  youtubeEmbedUrl,
+  type Collection,
+  type MediaItem,
+} from "@/lib/projects";
 import { whatsappLink } from "@/lib/site";
-import WebCover from "./WebCover";
+import type { Selection } from "./Portfolio";
+import { mediaKey } from "./CollectionDrawer";
 
 type Props = {
-  projects: Project[];
-  index: number | null;
+  collection: Collection | null;
+  selection: Selection | null;
   onClose: () => void;
-  onChange: (i: number) => void;
-  labelOf: (id: CategoryId) => string;
+  onChange: (s: Selection) => void;
 };
 
-export default function Lightbox({ projects, index, onClose, onChange, labelOf }: Props) {
-  const project = index !== null ? projects[index] : null;
-  const [img, setImg] = useState(0);
-  const total = projects.length;
-
-  // Volta para a primeira foto sempre que troca de projeto
-  const [prevIndex, setPrevIndex] = useState(index);
-  if (index !== prevIndex) {
-    setPrevIndex(index);
-    setImg(0);
-  }
+export default function Lightbox({ collection, selection, onClose, onChange }: Props) {
+  const project = collection && selection ? collection.projects[selection.projectIndex] : null;
+  const item = project && selection ? project.media[selection.mediaIndex] : null;
+  const total = project?.media.length ?? 0;
 
   const go = useCallback(
     (dir: 1 | -1) => {
-      if (index === null) return;
-      onChange((index + dir + total) % total);
+      if (!selection || total < 2) return;
+      onChange({ ...selection, mediaIndex: (selection.mediaIndex + dir + total) % total });
     },
-    [index, total, onChange],
+    [selection, total, onChange],
   );
 
-  // Teclado + trava o scroll da página
   useEffect(() => {
-    if (!project) return;
+    if (!item) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [project, onClose, go]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [item, onClose, go]);
 
   return (
     <AnimatePresence>
-      {project && (
+      {collection && project && item && selection && (
         <motion.div
           key="lightbox"
           className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/95 backdrop-blur-sm md:items-center md:p-8"
@@ -68,7 +60,6 @@ export default function Lightbox({ projects, index, onClose, onChange, labelOf }
           aria-label={project.title}
         >
           <motion.div
-            key={project.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
@@ -77,50 +68,43 @@ export default function Lightbox({ projects, index, onClose, onChange, labelOf }
           >
             {/* Mídia */}
             <div className="relative aspect-[4/5] bg-ink md:aspect-auto md:min-h-[60vh]">
-              {project.images.length > 0 ? (
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={project.images[img]}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={project.images[img]}
-                      alt={`${project.title} — imagem ${img + 1}`}
-                      fill
-                      sizes="(min-width: 768px) 60vw, 100vw"
-                      className="object-contain"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              ) : (
-                <WebCover />
-              )}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={mediaKey(item, selection.mediaIndex)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0"
+                >
+                  <MediaView item={item} alt={`${project.title} — ${selection.mediaIndex + 1}`} />
+                </motion.div>
+              </AnimatePresence>
 
-              {project.images.length > 1 && (
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-                  {project.images.map((src, i) => (
-                    <button
-                      key={src}
-                      onClick={() => setImg(i)}
-                      aria-label={`Ver imagem ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all ${i === img ? "w-6 bg-amber" : "w-1.5 bg-paper/40"}`}
-                    />
-                  ))}
-                </div>
+              {total > 1 && (
+                <p className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[11px] text-paper/80 backdrop-blur">
+                  {String(selection.mediaIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                </p>
               )}
             </div>
 
             {/* Ficha técnica */}
             <div className="flex flex-col p-6 md:overflow-y-auto md:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber">
-                {project.categories.map(labelOf).join(" · ")}
-              </p>
-              <h3 className="mt-3 font-display text-2xl font-black leading-tight md:text-3xl">{project.title}</h3>
+              <button
+                onClick={onClose}
+                className="mb-5 inline-flex w-fit items-center gap-1.5 text-xs text-muted transition-colors hover:text-amber"
+              >
+                <ArrowLeft className="size-3.5" /> Voltar para {collection.title}
+              </button>
+
+              <span className="w-fit rounded-full bg-amber px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                {collection.area}
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-black leading-tight md:text-3xl">{project.title}</h3>
+              {item.type !== "image" && <p className="mt-1 text-sm text-amber">{item.title}</p>}
 
               <dl className="mt-6 space-y-3 border-y border-line py-5 text-sm">
+                <Row term="Área" value={collection.area} />
+                <Row term="Coleção" value={collection.title} />
                 {project.client && <Row term="Cliente" value={project.client} />}
                 {project.year && <Row term="Ano" value={project.year} />}
                 <Row term="Função" value={project.role} />
@@ -158,7 +142,9 @@ export default function Lightbox({ projects, index, onClose, onChange, labelOf }
               )}
 
               <a
-                href={whatsappLink(`Olá, Cael! Vi o projeto "${project.title}" no seu site e quero algo parecido.`)}
+                href={whatsappLink(
+                  `Olá, Cael! Vi o projeto "${project.title}" (${collection.area}) no seu site e quero algo parecido.`,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center justify-center rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110 md:mt-auto"
@@ -182,12 +168,25 @@ export default function Lightbox({ projects, index, onClose, onChange, labelOf }
               <NavButton side="right" onClick={(e) => { e.stopPropagation(); go(1); }} />
             </>
           )}
-          <p className="pointer-events-none fixed left-4 top-6 z-10 font-mono text-xs text-muted">
-            {String((index ?? 0) + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-          </p>
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+function MediaView({ item, alt }: { item: MediaItem; alt: string }) {
+  if (item.type === "image") {
+    return <Image src={item.src} alt={alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-contain" />;
+  }
+  const src = item.type === "drive" ? driveEmbedUrl(item.id) : youtubeEmbedUrl(item.id);
+  return (
+    <iframe
+      src={src}
+      title={item.title}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+      className="absolute inset-0 size-full border-0"
+    />
   );
 }
 
@@ -205,7 +204,7 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: (e: Rea
   return (
     <button
       onClick={onClick}
-      aria-label={side === "left" ? "Projeto anterior" : "Próximo projeto"}
+      aria-label={side === "left" ? "Item anterior" : "Próximo item"}
       className={`fixed top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-ink/80 text-paper ring-1 ring-line transition hover:text-amber md:grid ${
         side === "left" ? "left-4" : "right-4"
       }`}
