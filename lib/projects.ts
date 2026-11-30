@@ -535,7 +535,7 @@ export const COLLECTIONS: Collection[] = [
     title: "Documentários e vídeos para YouTube",
     area: "Produção Audiovisual",
     categories: ["audiovisual", "eventos"],
-    summary: "Formatos longos que contam histórias reais com profundidade e constroem audiência fiel.",
+    summary: "Documentário que conta histórias reais com profundidade e imagem de cinema.",
     cover: src("mini-doc.jpg"),
     projects: [
       {
@@ -549,23 +549,6 @@ export const COLLECTIONS: Collection[] = [
           photo("mini-doc.jpg"),
           photo("edicao-montagem.jpg"),
         ],
-      },
-      {
-        id: "bate-papo-com-cavaco",
-        title: "Bate Papo com Cavaco",
-        client: "Renatinho",
-        role: "Produção audiovisual: planejamento, execução e edição",
-        description:
-          "Série de entrevistas sobre samba e cavaquinho no YouTube, do planejamento à edição, com padrão visual que valoriza cada convidado.",
-        media: [
-          youtube("I9XB_LvmpVs", "Episódio — Rafaela Vaz"),
-          youtube("zbU8pqLUqDg", "Episódio — Rafinha"),
-          youtube("ChvNHQOYoqI", "Episódio — Alessandro"),
-          youtube("btyANoZMvV0", "Episódio — Fuminho"),
-          youtube("5CA1rkP6gIw", "Episódio — Seu Luizinho"),
-          photo("bate-papo-cavaco.jpg"),
-        ],
-        links: [{ label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" }],
       },
     ],
   },
