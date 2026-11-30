@@ -206,12 +206,12 @@ export default function Hero() {
               className="absolute inset-0"
             >
               <Image
-                src="/portfolio/01.JPG"
-                alt="Cael segurando uma câmera na frente do rosto"
+                src="/portfolio/06.JPG"
+                alt="Cael sorrindo e segurando uma câmera, em fundo azul"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="lowkey object-cover"
+                className="lowkey object-cover object-[50%_25%]"
               />
             </motion.div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
