@@ -103,7 +103,7 @@ export default function Hero() {
               transition={{ duration: 0.9, ease: EASE }}
               className="h-px w-10 origin-left bg-amber"
             />
-            Cael · @satigrafia · Ribeirão Preto – SP
+            Direção · Audiovisual · Design · Ribeirão Preto – SP
           </motion.p>
 
           {/* Headline em 3 linhas: FOTOGRAFIA / AUDIO —— / VISUAL (ajustada à largura de FOTOGRAFIA) */}
@@ -135,8 +135,9 @@ export default function Hero() {
           </h1>
 
           <motion.p {...fadeUp(0.9)} className="mt-9 max-w-xl text-lg leading-relaxed text-muted">
-            Faço ensaios, videoclipes, cobertura de eventos e direção criativa para artistas,
-            marcas e projetos culturais. Acompanho do planejamento à entrega.
+            Imagem com direção, estética de cinema e estratégia para marcas, artistas e eventos que
+            querem ser lembrados. Do conceito à entrega final, cada foto e cada vídeo são pensados
+            para prender o olhar, elevar o valor percebido e fazer o seu público confiar em você.
           </motion.p>
 
           {/* Pílulas interativas */}
@@ -175,17 +176,17 @@ export default function Hero() {
               href="#trabalhos"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition hover:bg-amber"
             >
-              Ver trabalhos
+              Ver resultados
               <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
             </a>
             <a
-              href={whatsappLink("Olá, Cael! Vi seu portfólio e quero orçar um trabalho de foto/vídeo.")}
+              href={whatsappLink("Olá, Cael! Vi seu portfólio e quero elevar a imagem do meu projeto. Pode me passar um orçamento?")}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold transition hover:border-amber hover:text-amber"
             >
               <WhatsAppIcon className="size-4" />
-              Pedir orçamento
+              Quero um orçamento
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </motion.div>

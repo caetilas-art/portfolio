@@ -11,27 +11,27 @@ const TIMELINE = [
   {
     tag: "Começo",
     title: "Hip hop e o coletivo ART",
-    text: "Meu primeiro contato com design foi fazendo cartazes e capas para batalhas de rima em Ribeirão Preto. Daí vieram a fotografia, o vídeo e a direção de arte.",
+    text: "Comecei criando cartazes e capas para batalhas de rima em Ribeirão Preto. Ali aprendi a fazer uma imagem chamar o público, e daí vieram a fotografia, o vídeo e a direção de arte.",
   },
   {
     tag: "2021",
     title: "Trabalho criativo profissional",
-    text: "Identidade visual, peças gráficas, fotos e vídeos para marcas, artistas e projetos culturais.",
+    text: "Identidade visual, fotos e vídeos que deram cara nova a marcas, artistas e projetos culturais.",
   },
   {
     tag: "2023",
     title: "Interbatalhas 016",
-    text: "Idealizei e produzi, com a Tori, a edição que reuniu as organizações de batalha da cidade. Fui mestre de cerimônia e designer do evento.",
+    text: "Idealizei e produzi, com a Tori, a edição que uniu todas as batalhas da cidade. Da comunicação ao palco: designer e mestre de cerimônia do evento.",
   },
   {
     tag: "2024",
     title: "Oficina no Sesc Ribeirão Preto",
-    text: "Criei e conduzi a oficina “Canva para Curiosos”: quatro encontros, duas turmas com mais de 15 alunos cada.",
+    text: "Criei e conduzi a oficina “Canva para Curiosos”: quatro encontros, duas turmas lotadas com mais de 15 alunos cada.",
   },
   {
     tag: "Hoje",
     title: "Publicidade e Propaganda",
-    text: "Estudo Publicidade em Ribeirão Preto e sigo com trabalhos autorais, a Cato Mídias e projetos de desenvolvimento web.",
+    text: "Publicidade e Propaganda na formação, direção criativa na prática e tecnologia no dia a dia: tudo a serviço da imagem dos meus clientes.",
   },
 ];
 
@@ -118,8 +118,9 @@ export default function About() {
             Meu nome é <span className="text-amber">Cael</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted">
-            Sou fotógrafo, videomaker, diretor de arte e designer. Trabalho com música, cultura
-            urbana, marcas e negócios locais. Também dou aula e programo.
+            Fotógrafo, videomaker, diretor de arte e designer. Uno sensibilidade de artista e visão
+            de negócio para entregar imagem que posiciona: de artistas da cena do samba e do hip hop a
+            marcas e negócios locais que querem ser vistos com outro valor.
           </p>
 
           <ol className="mt-10 border-l border-line">
@@ -242,7 +243,7 @@ function WhoToTalk() {
         {/* Caixa 1 — Cael */}
         <motion.div whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className={boxClass}>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber">Comigo · @satigrafia</p>
-          <p className="mt-2 text-muted">Projetos com começo, meio e fim.</p>
+          <p className="mt-2 text-muted">Projetos com direção do começo ao fim, para quem quer uma entrega marcante.</p>
           <RouteList items={ROUTES.cael} />
           <div className="mt-auto pt-6">
             {/* o ::after deste link cobre a caixa inteira = caixa toda clicável */}
@@ -250,7 +251,7 @@ function WhoToTalk() {
               href="#contato"
               className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:bg-amber"
             >
-              Pedir orçamento
+              Quero meu orçamento
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
@@ -260,9 +261,9 @@ function WhoToTalk() {
         <motion.div whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className={boxClass}>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber">Cato Mídias · @catomidias_</p>
           <p className="mt-2 text-muted">
-            Demanda contínua de bar, restaurante ou comércio local? É com a Cato Mídias, agência
-            que fundei com a Tori. Clientes como Empório Cervejeiro, Cascata Quintino II, Ponto do
-            Chopp e Nova Brasa.
+            Precisa de conteúdo todo mês para vender mais no bar, no restaurante ou na loja? A Cato
+            Mídias, agência que fundei com a Tori, já faz isso para Empório Cervejeiro, Cascata
+            Quintino II, Ponto do Chopp e Nova Brasa.
           </p>
           <RouteList items={ROUTES.cato} />
           <div className="mt-auto flex flex-wrap gap-2 pt-6">

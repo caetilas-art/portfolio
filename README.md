@@ -47,6 +47,10 @@ As notas didáticas das ferramentas ("o que é" / "como eu uso") ficam no array 
 - O vídeo de apresentação em destaque no topo de Trabalhos é um MP4 local
   (`public/videos/apresentacao-cael.mp4`, H.264 720×1280) configurado em `SHOWREEL`, no fim de
   `lib/projects.ts`, e exibido por `components/Showreel.tsx`.
+- Subpasta de videoclipe com `featured` (teaser MP4 leve em `public/videos/teasers/`) toca sozinha ao
+  abrir; clicar abre o clipe completo do Drive no Lightbox.
+- Coleção com `channel` mostra a vitrine do canal do YouTube (ex.: Bate-Papo com Cavaco).
+- Faixas horizontais usam `components/ScrollRow.tsx`, com setas ‹ › quando há itens fora da tela.
 - Coleção com um único projeto vira "série": abre direto na grade de fotos, sem abas
   (ex.: Encontro Nacional de Capoeira, Casamentos).
 - Fotos otimizadas para web: lado maior até 2560 px, JPEG qualidade ~84, sem metadados.

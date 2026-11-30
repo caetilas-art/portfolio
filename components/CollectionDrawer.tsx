@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Folder, FolderOpen, ImageOff, Play, X } from "lucide-react";
+import { ArrowUpRight, Expand, Folder, FolderOpen, ImageOff, Play, X } from "lucide-react";
 import {
   driveThumbUrl,
+  youtubeEmbedUrl,
   youtubeThumbUrl,
+  type Channel,
   type Collection,
   type MediaItem,
+  type Project,
 } from "@/lib/projects";
+import ScrollRow from "./ScrollRow";
 
 type Props = {
   collection: Collection | null;
@@ -89,10 +93,11 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
 
             {/* Abas = subpastas (só quando a coleção tem mais de um projeto) */}
             {!isSeries && (
-            <nav
+            <ScrollRow
               role="tablist"
               aria-label="Projetos desta coleção"
-              className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b border-line px-5 py-4 md:px-10"
+              wrapperClassName="shrink-0 border-b border-line"
+              className="gap-2 px-5 py-4 md:px-10"
             >
               {collection.projects.map((p, i) => {
                 const active = i === tab;
@@ -117,11 +122,12 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
                   </button>
                 );
               })}
-            </nav>
+            </ScrollRow>
             )}
 
             {/* Conteúdo da pasta */}
             <div className="flex-1 overflow-y-auto px-5 py-6 md:px-10 md:py-8">
+              {collection.channel && <ChannelShowcase channel={collection.channel} />}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={project.id}
@@ -144,7 +150,11 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
                     </div>
                   </div>
 
-                  {project.media.length === 0 ? (
+                  {project.featured && (
+                    <FeaturedClip project={project} onOpen={() => onOpenMedia(tab, 0)} />
+                  )}
+
+                  {project.featured && project.media.length < 2 ? null : project.media.length === 0 ? (
                     <EmptyFolder />
                   ) : (
                     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3 lg:grid-cols-4">
@@ -217,6 +227,146 @@ function VideoPoster({ src }: { src: string }) {
       onError={() => setFailed(true)}
       className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
     />
+  );
+}
+
+/**
+ * Videoclipe em destaque: o teaser (MP4 leve, sem som) começa sozinho ao abrir a subpasta.
+ * Clicar abre o Lightbox com o clipe completo e a ficha do projeto.
+ */
+function FeaturedClip({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const featured = project.featured!;
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, [featured.teaser]);
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group relative mb-6 block aspect-video w-full overflow-hidden rounded-xl bg-card outline-none ring-amber focus-visible:ring-2"
+      aria-label={`Assistir ${project.title} completo e ver a ficha do projeto`}
+    >
+      <video
+        ref={ref}
+        src={featured.teaser}
+        poster={featured.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-paper backdrop-blur">
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber/60" />
+          <span className="relative inline-flex size-2 rounded-full bg-amber" />
+        </span>
+        Prévia
+      </span>
+      <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 md:p-6">
+        <span className="text-left">
+          <span className="block font-display text-xl font-extrabold leading-tight md:text-3xl">{project.title}</span>
+          <span className="mt-1 block text-sm text-paper/75">Clique para assistir completo com som e ver a ficha</span>
+        </span>
+        <span className="inline-flex items-center gap-2 rounded-full bg-amber px-4 py-2.5 text-sm font-semibold text-ink transition group-hover:brightness-110">
+          <Play className="size-4 fill-current" /> Assistir clipe
+          <Expand className="size-4" />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/** Vitrine do canal do YouTube: player embutido + lista de episódios + botão para o canal. */
+function ChannelShowcase({ channel }: { channel: Channel }) {
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const video = channel.videos[current];
+
+  return (
+    <section
+      aria-label={`Canal ${channel.name} no YouTube`}
+      className="mb-10 max-w-4xl overflow-hidden rounded-xl border border-line bg-card"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-5">
+        <div className="flex items-center gap-3">
+          <span className="grid size-9 place-items-center rounded-full bg-[#ff0033] text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+            </svg>
+          </span>
+          <div>
+            <p className="font-display font-bold leading-tight">{channel.name}</p>
+            <p className="font-mono text-[11px] text-muted">{channel.handle} · canal oficial</p>
+          </div>
+        </div>
+        <a
+          href={channel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-amber px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110"
+        >
+          Assistir no canal <ArrowUpRight className="size-4" />
+        </a>
+      </div>
+
+      <div className="relative aspect-video bg-ink">
+        {playing ? (
+          <iframe
+            key={video.id}
+            src={`${youtubeEmbedUrl(video.id)}&autoplay=1`}
+            title={video.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="group absolute inset-0"
+            aria-label={`Assistir ${video.title}`}
+          >
+            <VideoPoster src={youtubeThumbUrl(video.id)} />
+            <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+            <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber text-ink shadow-xl transition-transform group-hover:scale-110">
+              <Play className="ml-1 size-7 fill-current" />
+            </span>
+            <span className="absolute bottom-3 left-4 right-4 truncate text-left text-sm font-medium">{video.title}</span>
+          </button>
+        )}
+      </div>
+
+      <ScrollRow aria-label="Episódios do canal" className="gap-2 p-3" fadeFrom="from-card">
+        {channel.videos.map((v, i) => (
+          <button
+            key={v.id}
+            type="button"
+            onClick={() => {
+              setCurrent(i);
+              setPlaying(true);
+            }}
+            aria-current={i === current}
+            className={`group relative aspect-video w-40 shrink-0 overflow-hidden rounded-md ring-2 transition md:w-48 ${
+              i === current ? "ring-amber" : "ring-transparent hover:ring-paper/30"
+            }`}
+          >
+            <VideoPoster src={youtubeThumbUrl(v.id)} />
+            <span className="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 truncate p-2 text-left text-xs font-medium">{v.title}</span>
+          </button>
+        ))}
+      </ScrollRow>
+    </section>
   );
 }
 

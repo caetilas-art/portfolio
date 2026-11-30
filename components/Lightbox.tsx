@@ -143,13 +143,13 @@ export default function Lightbox({ collection, selection, onClose, onChange }: P
 
               <a
                 href={whatsappLink(
-                  `Olá, Cael! Vi o projeto "${project.title}" (${collection.area}) no seu site e quero algo parecido.`,
+                  `Olá, Cael! Vi o projeto "${project.title}" (${collection.area}) no seu site e quero esse padrão no meu projeto.`,
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center justify-center rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110 md:mt-auto"
               >
-                Quero algo parecido
+                Quero esse resultado no meu projeto
               </a>
             </div>
           </motion.div>

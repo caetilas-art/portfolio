@@ -61,13 +61,13 @@ export default function Contact() {
         <div className="lg:col-span-5">
           <SectionLabel index="04">Contato</SectionLabel>
           <h2 className="font-display text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
-            Vamos fazer o próximo projeto
+            Vamos elevar a imagem do seu projeto
           </h2>
           <Typewriter
             className="mt-6 max-w-md"
             paragraphs={[
               {
-                text: "Escolha o serviço, preencha o que souber e o WhatsApp abre com a mensagem pronta. Respondo com valores e prazos.",
+                text: "Leva menos de um minuto: escolha o serviço, conte a ideia e o WhatsApp abre com a mensagem pronta. Você recebe proposta com valores e prazos, sem compromisso.",
                 className: "text-lg leading-relaxed text-muted",
               },
             ]}
@@ -109,7 +109,7 @@ export default function Contact() {
 
           <fieldset className="relative">
             <legend className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              1. O que você precisa?
+              1. O que o seu projeto precisa?
             </legend>
             <div className="grid gap-2.5 sm:grid-cols-2">
               {OPTIONS.map((o) => {
@@ -154,7 +154,7 @@ export default function Contact() {
           </fieldset>
 
           <p className="relative mb-4 mt-8 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-            2. Informações (opcional)
+            2. Conte a ideia (opcional)
           </p>
           <div className="relative grid gap-3 sm:grid-cols-2">
             <input className={input} placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} aria-label="Seu nome" />
@@ -216,7 +216,7 @@ export default function Contact() {
           >
             <span aria-hidden className="absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/30 blur-md transition-transform duration-700 group-hover:translate-x-[420%]" />
             <WhatsAppIcon className="relative size-5" />
-            <span className="relative">Enviar pelo WhatsApp</span>
+            <span className="relative">Receber minha proposta no WhatsApp</span>
             <ArrowUpRight className="relative size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </motion.button>
         </motion.form>
