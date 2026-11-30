@@ -113,11 +113,12 @@ export const COLLECTIONS: Collection[] = [
         ],
       },
       {
-        id: "retratos-autorais",
-        title: "Retratos autorais",
+        id: "ensaios-tori",
+        title: "Ensaios Tori",
+        client: "Tori",
         role: "Fotografia, luz e direção de arte",
         description:
-          "Retratos com cor, figurino e luz trabalhados como linguagem: turbante, contraluz, preto e branco e muita textura.",
+          "Série de ensaios com a Tori: cor, figurino e luz trabalhados como linguagem. Turbante, contraluz, preto e branco e muita textura.",
         media: [
           photo("AirBrush_20250902183314_Original.JPG"),
           photo("AirBrush_20250902183128_Original.JPG"),
@@ -627,5 +628,5 @@ export function collectionCounts(c: Collection) {
 export const SHOWREEL = {
   driveId: "1uQPha3SuIUf6oJOkuebhdXcQL_4GiZ7H",
   title: "Apresentação Cael Videomaker",
-  poster: src("06.JPG"),
+  poster: src("01.JPG"),
 };

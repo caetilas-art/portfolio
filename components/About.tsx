@@ -103,8 +103,8 @@ export default function About() {
         <div className="lg:col-span-5">
           <div className="group relative aspect-[4/5] overflow-hidden rounded-sm bg-card lg:sticky lg:top-24">
             <Image
-              src="/portfolio/13.JPG"
-              alt="Retrato de Cael sentado, de camiseta amarela, em fundo escuro"
+              src="/portfolio/09.JPG"
+              alt="Retrato de Cael de camiseta amarela segurando uma jaqueta jeans, em fundo escuro"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="lowkey object-cover"
