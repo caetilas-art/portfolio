@@ -44,6 +44,8 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
   }, [collection, lightboxOpen, onClose]);
 
   const project = collection?.projects[tab];
+  /** Série única (ex.: Casamentos, Capoeira): sem abas, as fotos abrem direto na grade. */
+  const isSeries = (collection?.projects.length ?? 0) === 1;
 
   return (
     <AnimatePresence>
@@ -85,7 +87,8 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
               </button>
             </header>
 
-            {/* Abas = subpastas */}
+            {/* Abas = subpastas (só quando a coleção tem mais de um projeto) */}
+            {!isSeries && (
             <nav
               role="tablist"
               aria-label="Projetos desta coleção"
@@ -115,6 +118,7 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
                 );
               })}
             </nav>
+            )}
 
             {/* Conteúdo da pasta */}
             <div className="flex-1 overflow-y-auto px-5 py-6 md:px-10 md:py-8">
@@ -128,12 +132,15 @@ export default function CollectionDrawer({ collection, lightboxOpen, onClose, on
                 >
                   <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                     <div>
-                      <h4 className="font-display text-xl font-extrabold leading-tight md:text-2xl">
-                        {project.title}
-                      </h4>
+                      {!isSeries && (
+                        <h4 className="font-display text-xl font-extrabold leading-tight md:text-2xl">
+                          {project.title}
+                        </h4>
+                      )}
                       <p className="mt-1 text-sm text-muted">
                         {[project.client, project.year, project.role].filter(Boolean).join(" · ")}
                       </p>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper/80">{project.description}</p>
                     </div>
                   </div>
 

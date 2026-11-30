@@ -12,6 +12,7 @@ import {
   type Collection,
 } from "@/lib/projects";
 import CollectionDrawer from "./CollectionDrawer";
+import Showreel from "./Showreel";
 import Lightbox from "./Lightbox";
 import { SectionLabel } from "./ui";
 import { FILTER_EVENT } from "@/lib/events";
@@ -58,10 +59,13 @@ export default function Portfolio() {
           </h2>
         </div>
         <p className="max-w-md text-muted">
-          Cada card é uma área de trabalho. Abra para ver os projetos separados por pasta e clique em
-          qualquer foto ou vídeo para ver a ficha completa.
+          Cada card é uma área de trabalho. Abra para ver os projetos separados por pasta (ou a série
+          completa) e clique em qualquer foto ou vídeo para ver a ficha completa.
         </p>
       </div>
+
+      {/* Vídeo de apresentação em destaque */}
+      <Showreel />
 
       {/* Filtros */}
       <div
@@ -175,7 +179,7 @@ function CollectionCard({
       </span>
       <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 text-xs text-paper backdrop-blur transition-colors group-hover:bg-amber group-hover:text-ink">
         <FolderOpen className="size-3.5" />
-        {collection.projects.length} {collection.projects.length === 1 ? "pasta" : "pastas"}
+        {collection.projects.length === 1 ? "série" : `${collection.projects.length} pastas`}
       </span>
 
       <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
