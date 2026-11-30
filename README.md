@@ -44,8 +44,9 @@ As notas didáticas das ferramentas ("o que é" / "como eu uso") ficam no array 
   (ou `geral("nome.ext")` para `gerais/`) no array `media` do projeto em `lib/projects.ts`.
 - Vídeos tocam direto do Google Drive (pasta "Vídeos") com `drive("ID", "Título")`, ou do YouTube
   com `youtube("ID", "Título")`. O arquivo do Drive precisa estar como "Qualquer pessoa com o link".
-- O vídeo de apresentação em destaque no topo de Trabalhos fica em `SHOWREEL`, no fim de
-  `lib/projects.ts` (`components/Showreel.tsx`).
+- O vídeo de apresentação em destaque no topo de Trabalhos é um MP4 local
+  (`public/videos/apresentacao-cael.mp4`, H.264 720×1280) configurado em `SHOWREEL`, no fim de
+  `lib/projects.ts`, e exibido por `components/Showreel.tsx`.
 - Coleção com um único projeto vira "série": abre direto na grade de fotos, sem abas
   (ex.: Encontro Nacional de Capoeira, Casamentos).
 - Fotos otimizadas para web: lado maior até 2560 px, JPEG qualidade ~84, sem metadados.
