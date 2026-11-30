@@ -8,14 +8,15 @@
 // no array `media` do projeto. Para um vídeo do Drive: drive("ID_DO_ARQUIVO", "Título").
 // O arquivo no Drive precisa estar compartilhado como "Qualquer pessoa com o link".
 
-export type CategoryId = "fotografia" | "audiovisual" | "design" | "cultura";
+export type CategoryId = "fotografia" | "audiovisual" | "design" | "eventos" | "educacao";
 
 export const CATEGORIES: { id: "todos" | CategoryId; label: string }[] = [
   { id: "todos", label: "Todos" },
   { id: "fotografia", label: "Fotografia" },
   { id: "audiovisual", label: "Audiovisual" },
   { id: "design", label: "Design Gráfico" },
-  { id: "cultura", label: "Cultura & Educação" },
+  { id: "eventos", label: "Eventos & Cultura" },
+  { id: "educacao", label: "Oficinas" },
 ];
 
 export type MediaItem =
@@ -77,7 +78,7 @@ export const COLLECTIONS: Collection[] = [
     area: "Fotografia",
     categories: ["fotografia"],
     summary: "Séries autorais e ensaios com direção de arte, luz e composição pensadas do zero.",
-    cover: src("AirBrush_20250902183314_Original.JPG"),
+    cover: src("IMG_4250_Original.JPG"),
     projects: [
       {
         id: "olhos-da-minha-mae",
@@ -244,27 +245,26 @@ export const COLLECTIONS: Collection[] = [
         description:
           "Peças de promoção, agenda semanal e cardápio para bares e restaurantes atendidos pela Cato Mídias.",
         media: [
-          geral("foto-espaco-02.png"),
-          geral("foto-espaco-01.png"),
-          geral("foto-espaco-03.png"),
-          geral("foto-espaco-04.png"),
-          geral("foto-divulgacao-01.png"),
-          geral("foto-divulgacao-02.png"),
-          ...range(1, 3).map((n) => geral(`foto-${n}.png`)),
-          geral("foto-04.png"),
+          geral("foto-espaco-02.jpg"),
+          geral("foto-espaco-01.jpg"),
+          geral("foto-espaco-03.jpg"),
+          geral("foto-espaco-04.jpg"),
+          geral("foto-divulgacao-01.jpg"),
+          geral("foto-divulgacao-02.jpg"),
+          ...range(1, 3).map((n) => geral(`foto-${n}.jpg`)),
+          geral("foto-04.jpg"),
           geral("foto-04.PNG"),
-          ...range(5, 15).map((n) => geral(`foto-${n}.png`)),
-          geral("foto-16.png"),
+          ...range(5, 15).map((n) => geral(`foto-${n}.jpg`)),
+          geral("foto-16.jpg"),
           geral("foto-16.PNG"),
-          ...range(17, 25).map((n) => geral(`foto-${n}.png`)),
-          geral("Criativos Bares e Restaurantes- para site cato - 25.png"),
-          geral("Criativos Bares e Restaurantes- para site cato - 30.png"),
+          ...range(17, 25).map((n) => geral(`foto-${n}.jpg`)),
+          geral("Criativos Bares e Restaurantes- para site cato - 25.jpg"),
+          geral("Criativos Bares e Restaurantes- para site cato - 30.jpg"),
           geral("IMG_5088.PNG"),
-          geral("EMPÓRIO CERVEJEIRO - DESIGNS.png"),
-          geral("EMPÓRIO CERVEJEIRO - DESIGNS(1).png"),
-          geral("EMPÓRIO CERVEJEIRO - DESIGNS(2).png"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS.jpg"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS(1).jpg"),
+          geral("EMPÓRIO CERVEJEIRO - DESIGNS(2).jpg"),
           geral("IMG_5087.PNG"),
-          photo("emporio-cervejeiro.jpg"),
         ],
         links: [
           { label: "Perfil do Empório Cervejeiro", url: "https://www.instagram.com/emporiocervejeirorp" },
@@ -344,14 +344,14 @@ export const COLLECTIONS: Collection[] = [
     id: "trabalhos-comerciais",
     title: "Audiovisual: Trabalhos Comerciais",
     area: "Produção Audiovisual",
-    categories: ["audiovisual", "fotografia"],
+    categories: ["audiovisual"],
     summary: "Stop motion, Reels e fotos para bares, restaurantes, lojas e empreendedores locais.",
     cover: src("fotos-bares.jpg"),
     projects: [
       {
         id: "bares-restaurantes",
         title: "Vídeos para bares e restaurantes",
-        client: "Cascata Quintino II, Ponto do Chopp, Nova Brasa e outros",
+        client: "Cascata Quintino II, Marmitaria Nova Brasa, Empório Cervejeiro, Ponto do Chopp",
         role: "Captação, stop motion e edição (via Cato Mídias)",
         description:
           "Reels de cardápio, promoções e ambiente para negócios de gastronomia em Ribeirão Preto. Trabalho contínuo feito pela Cato Mídias.",
@@ -361,10 +361,20 @@ export const COLLECTIONS: Collection[] = [
           drive("1Tq8CSFxurc6wr_TBDVNEBPhR-8oVHqE3", "Stop motion gastronômico 03"),
           drive("1RnnPB4iaT0-Gkhp7a6k1raK9-T5ssv-l", "Stop motion gastronômico 04"),
           drive("1wLNhp4QlXYX04W447bsEOY9JhjzSyNkk", "Stop motion gastronômico 05"),
+          drive("1P1OJl7qzl4X2Z1v0ZBUjBYsIaBE7-Una", "Cascata Quintino II — divulgação 01"),
+          drive("1XawbJV9Wa-1d1npK8HyLjefOZV340kZo", "Cascata Quintino II — divulgação 02"),
+          drive("1AKTyOhYakpZCHnEA7AfgSaaNUuiTW6e5", "Cascata Quintino II — divulgação 03"),
+          drive("1DEv0e1vdObQJq_dz7TsxQN4foauxDYVd", "Marmitaria Nova Brasa — vídeo 01"),
+          drive("1SNS1BnjTZ1jH10Wnv39E8o6fDRoYpM7o", "Marmitaria Nova Brasa — vídeo 02"),
+          drive("1u7etiJwesge-Yj5fPNpYnsvDq4eWz5iI", "Marmitaria Nova Brasa — vídeo 03"),
+          drive("1ttlfRdIVegQnzw23EkNe_KHanrCWqBKr", "Marmitaria Nova Brasa — vídeo 04"),
+          drive("11UK4lWq0n-f1zgOZthmMnMMAHq0dq7Yf", "Marmitaria Nova Brasa — vídeo 05"),
+          drive("1SpfwPGCcjNpC3ONiJXv9qoRe0or2J1vO", "Marmitaria Nova Brasa — vídeo 06"),
+          drive("1fva-4SrCJv_GQvyZ2UYBdhTViBvoixsG", "Empório Cervejeiro — vídeo"),
+          drive("1963FgbLv7JVh0c8T3GqtLv2cb20ApcGt", "Empório Cervejeiro — stop motion"),
+          drive("14KiOBE2r4VyF9dvM9gIOJtOuxSyITgzy", "Ponto do Chopp — apresentação 01"),
+          drive("122B3v03jLz9FTJPF5LT3xsiPhxgGaXm0", "Ponto do Chopp — apresentação 02"),
           photo("fotos-bares.jpg"),
-          photo("rodizio.jpg"),
-          photo("cascata.jpg"),
-          photo("nova-brasa-video.jpg"),
         ],
         links: [
           { label: "Rodízio", url: "https://www.instagram.com/reel/C4LPKFAr6vd/" },
@@ -381,7 +391,6 @@ export const COLLECTIONS: Collection[] = [
         description:
           "Fotos e vídeos de ambiente, produto e atendimento para negócios locais, além de campanhas sazonais em stop motion e vídeo vertical.",
         media: [
-          drive("1963FgbLv7JVh0c8T3GqtLv2cb20ApcGt", "Stop motion 01"),
           photo("barbearia-wolf.jpg"),
           photo("power-store.jpg"),
           photo("trabalhos-comerciais.jpg"),
@@ -401,7 +410,7 @@ export const COLLECTIONS: Collection[] = [
     id: "oficinas",
     title: "Oficinas",
     area: "Educação",
-    categories: ["cultura"],
+    categories: ["educacao"],
     summary: "Oficinas de design e fotografia para quem está começando.",
     cover: src("descomplica foto (FIL 2025) CAPA.JPG"),
     projects: [
@@ -441,9 +450,9 @@ export const COLLECTIONS: Collection[] = [
     id: "cobertura-eventos",
     title: "Cobertura de eventos",
     area: "Fotografia e vídeo de evento",
-    categories: ["cultura", "fotografia"],
-    summary: "Batalhas, rodas de samba, encontros culturais e cerimônias registrados de perto.",
-    cover: src("1746370201078.jpg"),
+    categories: ["eventos", "audiovisual"],
+    summary: "Batalhas de rima, encerramento de oficinas e rodas de samba registrados de perto.",
+    cover: src("roda-samba.jpg"),
     projects: [
       {
         id: "interbatalhas-cobertura",
@@ -478,6 +487,60 @@ export const COLLECTIONS: Collection[] = [
           },
         ],
       },
+    ],
+  },
+
+  // 8 ─ Documentários e vídeos para YouTube
+  {
+    id: "documentarios-youtube",
+    title: "Documentários e vídeos para YouTube",
+    area: "Produção Audiovisual",
+    categories: ["audiovisual", "eventos"],
+    summary: "Formatos longos sobre cultura negra, samba e comunidade.",
+    cover: src("mini-doc.jpg"),
+    projects: [
+      {
+        id: "mini-doc",
+        title: "Mini doc Dança, África e Comunidade",
+        role: "Captação e edição",
+        description: "Minidocumentário sobre dança, matriz africana e vida em comunidade.",
+        media: [
+          drive("12cHodgAYjSTwJDAcNzvPANBQfcPD7jdC", "Dança, África e Comunidade"),
+          photo("mini-doc.jpg"),
+          photo("edicao-montagem.jpg"),
+        ],
+      },
+      {
+        id: "bate-papo-com-cavaco",
+        title: "Bate Papo com Cavaco",
+        client: "Renatinho",
+        role: "Produção audiovisual: planejamento, execução e edição",
+        description:
+          "Série de entrevistas em vídeo sobre samba e cavaquinho, publicada no YouTube. Cuidei do planejamento, da gravação e da edição dos episódios.",
+        media: [
+          youtube("I9XB_LvmpVs", "Episódio — Rafaela Vaz"),
+          youtube("zbU8pqLUqDg", "Episódio — Rafinha"),
+          youtube("ChvNHQOYoqI", "Episódio — Alessandro"),
+          youtube("btyANoZMvV0", "Episódio — Fuminho"),
+          youtube("5CA1rkP6gIw", "Episódio — Seu Luizinho"),
+          photo("bate-papo-cavaco.jpg"),
+        ],
+        links: [{ label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" }],
+      },
+    ],
+  },
+
+  // ───────────── séries únicas (abrem direto na grade, sem subpastas) ─────────────
+
+  // 9 ─ Encontro Nacional de Capoeira
+  {
+    id: "encontro-nacional-capoeira",
+    title: "Encontro Nacional de Capoeira",
+    area: "Fotografia de evento",
+    categories: ["fotografia", "eventos"],
+    summary: "Série completa do encontro: rodas, maculelê, dança afro e a troca entre mestres e alunos.",
+    cover: src("1746370201078.jpg"),
+    projects: [
       {
         id: "encontro-capoeira",
         title: "Encontro Nacional de Capoeira",
@@ -515,6 +578,18 @@ export const COLLECTIONS: Collection[] = [
           ].map((f) => geral(f)),
         ],
       },
+    ],
+  },
+
+  // 10 ─ Casamentos e cerimônias
+  {
+    id: "casamentos",
+    title: "Casamentos e cerimônias",
+    area: "Fotografia de evento",
+    categories: ["fotografia", "eventos"],
+    summary: "Casamentos registrados com calma e proximidade: detalhes, família e os momentos que passam rápido.",
+    cover: src("gerais/leonardo e lara 01.jpg"),
+    projects: [
       {
         id: "casamentos",
         title: "Casamentos e cerimônias",
@@ -528,46 +603,6 @@ export const COLLECTIONS: Collection[] = [
           geral("Lucas e Daniele 01.jpg"),
           geral("Lucas e Daniele 02.jpg"),
         ],
-      },
-    ],
-  },
-
-  // 8 ─ Documentários e vídeos para YouTube
-  {
-    id: "documentarios-youtube",
-    title: "Documentários e vídeos para YouTube",
-    area: "Produção Audiovisual",
-    categories: ["audiovisual", "cultura"],
-    summary: "Formatos longos sobre cultura negra, samba e comunidade.",
-    cover: src("mini-doc.jpg"),
-    projects: [
-      {
-        id: "mini-doc",
-        title: "Mini doc Dança, África e Comunidade",
-        role: "Captação e edição",
-        description: "Minidocumentário sobre dança, matriz africana e vida em comunidade.",
-        media: [
-          drive("12cHodgAYjSTwJDAcNzvPANBQfcPD7jdC", "Dança, África e Comunidade"),
-          photo("mini-doc.jpg"),
-          photo("edicao-montagem.jpg"),
-        ],
-      },
-      {
-        id: "bate-papo-com-cavaco",
-        title: "Bate Papo com Cavaco",
-        client: "Renatinho",
-        role: "Produção audiovisual: planejamento, execução e edição",
-        description:
-          "Série de entrevistas em vídeo sobre samba e cavaquinho, publicada no YouTube. Cuidei do planejamento, da gravação e da edição dos episódios.",
-        media: [
-          youtube("I9XB_LvmpVs", "Episódio — Rafaela Vaz"),
-          youtube("zbU8pqLUqDg", "Episódio — Rafinha"),
-          youtube("ChvNHQOYoqI", "Episódio — Alessandro"),
-          youtube("btyANoZMvV0", "Episódio — Fuminho"),
-          youtube("5CA1rkP6gIw", "Episódio — Seu Luizinho"),
-          photo("bate-papo-cavaco.jpg"),
-        ],
-        links: [{ label: "@batepapocomcavaco", url: "https://www.instagram.com/batepapocomcavaco" }],
       },
     ],
   },
@@ -586,21 +621,11 @@ export function collectionCounts(c: Collection) {
 }
 
 /**
- * Vídeos da pasta "Vídeos" do Drive com nome genérico, que ainda não foram ligados a um projeto.
- * Para usar: copie o id para o `media` do projeto certo com drive(id, "Título").
+ * Vídeo de apresentação em destaque no topo de Trabalhos (pasta "Vídeos" do Drive).
+ * Para trocar, coloque o id do novo arquivo do Drive (compartilhado como "Qualquer pessoa com o link").
  */
-export const DRIVE_PENDING: { id: string; file: string }[] = [
-  { id: "1uQPha3SuIUf6oJOkuebhdXcQL_4GiZ7H", file: "Apresentação Cael Videomaker.mov" },
-  { id: "1DEv0e1vdObQJq_dz7TsxQN4foauxDYVd", file: "video-01.mp4 (31 MB)" },
-  { id: "1fva-4SrCJv_GQvyZ2UYBdhTViBvoixsG", file: "video-01.mp4 (61 MB)" },
-  { id: "1SNS1BnjTZ1jH10Wnv39E8o6fDRoYpM7o", file: "video-02.mp4" },
-  { id: "1u7etiJwesge-Yj5fPNpYnsvDq4eWz5iI", file: "video-03.mp4" },
-  { id: "1ttlfRdIVegQnzw23EkNe_KHanrCWqBKr", file: "video-04.mp4" },
-  { id: "1P1OJl7qzl4X2Z1v0ZBUjBYsIaBE7-Una", file: "video-divulgacao-01.mp4" },
-  { id: "1XawbJV9Wa-1d1npK8HyLjefOZV340kZo", file: "video-divulgacao-02.mp4" },
-  { id: "1AKTyOhYakpZCHnEA7AfgSaaNUuiTW6e5", file: "video-divulgacao-03.mp4" },
-  { id: "14KiOBE2r4VyF9dvM9gIOJtOuxSyITgzy", file: "video-apresentacao-01.mp4" },
-  { id: "122B3v03jLz9FTJPF5LT3xsiPhxgGaXm0", file: "video-apresentacao-02.mp4" },
-  { id: "11UK4lWq0n-f1zgOZthmMnMMAHq0dq7Yf", file: "2.mp4" },
-  { id: "1SpfwPGCcjNpC3ONiJXv9qoRe0or2J1vO", file: "Canva Video Export.mp4" },
-];
+export const SHOWREEL = {
+  driveId: "1uQPha3SuIUf6oJOkuebhdXcQL_4GiZ7H",
+  title: "Apresentação Cael Videomaker",
+  poster: src("06.JPG"),
+};

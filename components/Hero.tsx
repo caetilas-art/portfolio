@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const SPECIALTIES: { label: string; category: CategoryId }[] = [
   { label: "Ensaios", category: "fotografia" },
   { label: "Videoclipes", category: "audiovisual" },
-  { label: "Eventos e cultura", category: "cultura" },
+  { label: "Eventos e cultura", category: "eventos" },
   { label: "Direção de arte", category: "fotografia" },
   { label: "Design", category: "design" },
 ];
