@@ -622,11 +622,11 @@ export function collectionCounts(c: Collection) {
 }
 
 /**
- * Vídeo de apresentação em destaque no topo de Trabalhos (pasta "Vídeos" do Drive).
- * Para trocar, coloque o id do novo arquivo do Drive (compartilhado como "Qualquer pessoa com o link").
+ * Vídeo de apresentação (vertical 9:16) em destaque no topo de Trabalhos.
+ * Arquivo otimizado a partir de "Apresentação Cael Videomaker.mov" (pasta "Vídeos" do Drive).
  */
 export const SHOWREEL = {
-  driveId: "1uQPha3SuIUf6oJOkuebhdXcQL_4GiZ7H",
+  src: "/videos/apresentacao-cael.mp4",
+  poster: "/videos/apresentacao-cael-poster.jpg",
   title: "Apresentação Cael Videomaker",
-  poster: src("01.JPG"),
 };
